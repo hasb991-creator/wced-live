@@ -93,17 +93,16 @@ th{background:var(--card2);color:var(--muted);font-family:"Alexandria",sans-seri
         <label>القناة الناقلة<input id="mChannel" type="text" placeholder="beIN Sports 1 HD"/></label>
         <label>الملعب<input id="mVenue" type="text" placeholder="سانتياغو برنابيو"/></label>
         <label>الجولة<input id="mRound" type="text" placeholder="الجولة 18"/></label>
-        <label>رابط سيرفر بث 1 (m3u8 أو iframe)<input id="mSrvUrl" type="url" placeholder="https://.../stream.m3u8"/></label>
-        <label>نوع المشغل
-          <select id="mSrvType">
-            <option value="onside">مشغل الموقع (M3U8/MP4)</option>
-            <option value="clappr">Clappr (M3U8)</option>
-            <option value="iframe">تضمين (Iframe)</option>
-          </select>
-        </label>
         <label style="flex-direction:row;align-items:center;gap:8px;padding-top:20px;color:var(--text)">
           <input id="mFeatured" type="checkbox" style="width:auto"/> عرض بالسلايدر المميز
         </label>
+      </div>
+      <div style="margin-top:14px;padding:12px;border:1px solid var(--border);border-radius:10px;background:rgba(255,255,255,.02)">
+        <div class="row-inline" style="justify-content:space-between;margin-bottom:8px">
+          <strong style="font-size:13.5px">سيرفرات البث المباشر (تقدر تضيف أكثر من سيرفر)</strong>
+          <button id="btnMoreSrvRow" class="btn btn-sm" type="button">+ إضافة سيرفر آخر</button>
+        </div>
+        <div id="newMatchSrvs"></div>
       </div>
       <button id="btnAddMatch" class="btn btn-primary" style="margin-top:12px" type="button">+ إضافة المباراة</button>
     </div>
@@ -338,24 +337,59 @@ th{background:var(--card2);color:var(--muted);font-family:"Alexandria",sans-seri
     $('srvModal').scrollIntoView({ behavior: 'smooth' });
   }
 
-  $('btnSaveSrv').onclick = () => {
+  // Dynamic multi-server rows for New Match form
+  function addNewMatchSrvRow(nameVal) {
+    const wrap = $('newMatchSrvs');
+    const idx = wrap.children.length + 1;
+    const row = document.createElement('div');
+    row.className = 'grid';
+    row.style.marginBottom = '8px';
+    row.innerHTML =
+      '<label>اسم السيرفر<input class="ns-name" type="text" value="' + (nameVal || ('سيرفر ' + idx)) + '"/></label>' +
+      '<label>رابط البث (m3u8 أو iframe)<input class="ns-url" type="url" placeholder="https://.../stream.m3u8"/></label>' +
+      '<label>نوع المشغل<select class="ns-type"><option value="onside">مشغل الموقع (M3U8/MP4)</option><option value="clappr">Clappr (M3U8)</option><option value="iframe">تضمين (Iframe)</option></select></label>';
+    wrap.appendChild(row);
+  }
+  addNewMatchSrvRow('سيرفر 1 (FHD)');
+  addNewMatchSrvRow('سيرفر 2 (HD)');
+  $('btnMoreSrvRow').onclick = () => addNewMatchSrvRow();
+
+  async function autoPushIfConfigured(msgOk) {
+    if ($('ghRepo').value.trim() && $('ghToken').value.trim()) {
+      await pushToGithub(msgOk);
+    } else {
+      showMsg(msgOk + ' — لحفظه مباشرة أونلاين أدخل الـ Token بتبويب إعدادات النشر أو اضغط «تنزيل site-data.json».', true);
+    }
+  }
+
+  $('btnSaveSrv').onclick = async () => {
     const m = (DB.matches || []).find(x => x.id === activeMatchId);
     if (!m) return;
     const url = $('sUrl').value.trim();
     if (!url) { showMsg('أدخل رابط البث.', false); return; }
     m.players = m.players || [];
-    m.players.push({ id: 'srv_' + Date.now(), name: $('sName').value.trim() || 'سيرفر', player_type: $('sType').value, embed_url: url });
+    m.players.push({ id: 'srv_' + Date.now(), name: $('sName').value.trim() || ('سيرفر ' + (m.players.length + 1)), player_type: $('sType').value, embed_url: url });
     $('sUrl').value = '';
+    $('sName').value = 'سيرفر ' + (m.players.length + 1);
     openServers(m); renderAll();
-    showMsg('تمت إضافة السيرفر.', true);
+    await autoPushIfConfigured('تمت إضافة السيرفر بنجاح');
   };
 
-  $('btnAddMatch').onclick = () => {
+  $('btnAddMatch').onclick = async () => {
     const lid = $('mLeague').value, hn = $('mHome').value.trim(), an = $('mAway').value.trim(), dt = $('mDate').value, tm = $('mTime').value;
     if (!lid || !hn || !an || !dt) { showMsg('أدخل البطولة والفريقين والتاريخ.', false); return; }
     const id = dt + '-' + lid + '-' + Math.random().toString(36).slice(2, 6);
-    const srv = $('mSrvUrl').value.trim();
-    const players = srv ? [{ id: 's1', name: 'سيرفر 1', player_type: $('mSrvType').value, embed_url: srv }] : [];
+    const players = [];
+    document.querySelectorAll('#newMatchSrvs > div').forEach((row, i) => {
+      const u = row.querySelector('.ns-url').value.trim();
+      if (!u) return;
+      players.push({
+        id: 's' + (i + 1) + '_' + Date.now().toString(36),
+        name: row.querySelector('.ns-name').value.trim() || ('سيرفر ' + (players.length + 1)),
+        player_type: row.querySelector('.ns-type').value,
+        embed_url: u
+      });
+    });
     DB.matches.unshift({
       id, leagueId: lid, kickoff: baghdadToIso(dt, tm), status: $('mStatus').value, minute: null,
       homeTeam: { id: 'h_' + Date.now(), name: hn, shortName: hn.slice(0, 3), logo: null },
@@ -363,9 +397,10 @@ th{background:var(--card2);color:var(--muted);font-family:"Alexandria",sans-seri
       homeScore: null, awayScore: null, venue: $('mVenue').value.trim(), round: $('mRound').value.trim(),
       channel: $('mChannel').value.trim(), featured: $('mFeatured').checked, players
     });
-    $('mHome').value = ''; $('mAway').value = ''; $('mSrvUrl').value = '';
+    $('mHome').value = ''; $('mAway').value = '';
+    document.querySelectorAll('#newMatchSrvs .ns-url').forEach(el => { el.value = ''; });
     renderAll();
-    showMsg('تمت إضافة المباراة — لا تنسَ الضغط على «نشر التعديلات على GitHub».', true);
+    await autoPushIfConfigured('تمت إضافة المباراة مع ' + players.length + ' سيرفر');
   };
 
   $('btnAddLeague').onclick = () => {
@@ -422,7 +457,7 @@ th{background:var(--card2);color:var(--muted);font-family:"Alexandria",sans-seri
     showMsg('تم حفظ إعدادات GitHub في متصفحك فقط.', true);
   };
 
-  $('btnPushGh').onclick = async () => {
+  async function pushToGithub(okPrefix) {
     const repo = $('ghRepo').value.trim(), branch = $('ghBranch').value.trim() || 'main', token = $('ghToken').value.trim();
     if (!repo || !token) {
       document.querySelector('button[data-tab="github"]').click();
@@ -442,11 +477,13 @@ th{background:var(--card2);color:var(--muted);font-family:"Alexandria",sans-seri
         body: JSON.stringify({ message: 'Update site-data.json from web editor', content: b64, branch, sha })
       });
       if (!putRes.ok) throw new Error('HTTP ' + putRes.status);
-      showMsg('تم نشر التعديلات على GitHub بنجاح! سيتحدث الموقع لجميع الزوار خلال ~30 ثانية.', true);
+      showMsg((okPrefix ? okPrefix + ' — و' : '') + 'تم النشر على الموقع بنجاح! سيتحدث للزوار خلال ~30 ثانية.', true);
     } catch (err) {
       showMsg('فشل النشر على GitHub: ' + err.message + ' — تأكد من اسم المستودع وصلاحية Token.', false);
     }
-  };
+  }
+
+  $('btnPushGh').onclick = () => pushToGithub('');
 
   // Init
   $('mDate').value = todayYmd();
