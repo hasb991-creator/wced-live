@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="theme-color" content="#050e14"/>
+<title>الدوريات والبطولات</title>
+<link rel="icon" href="assets/logo.jpg"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet"/>
+<script>
+try {
+  var t = localStorage.getItem('onside-theme');
+  if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+} catch (e) {}
+</script>
+<link rel="stylesheet" href="assets/css/style.css"/>
+</head>
+<body class="onside-body" data-page="leagues">
+<a class="skip-link" href="#main-leagues">تخطي إلى المحتوى</a>
+<div id="siteHeader"></div>
+<main id="main-leagues" data-page="leagues" data-route-panel="leagues">
+  <header class="page-hero">
+    <div class="container">
+      <nav class="crumbs" aria-label="مسار التصفح"><a data-route-link="home" href="index.html">الرئيسية</a><span aria-hidden="true">/</span><span aria-current="page">الدوريات</span></nav>
+      <h1 id="leaguesH1">الدوريات</h1>
+      <p>تصفّح البطولات وابحث عن دوريك المفضل باسمه أو باسم دولته، ثم افتح صفحة تفاصيله.</p>
+    </div>
+  </header>
+  <div class="container" style="margin-top:44px">
+    <div class="data-notice" data-notice="data-notice"></div>
+    <section id="leagueDirectory" aria-labelledby="pickTitle" hidden="hidden">
+      <h2 id="pickTitle" class="sr-only">كل البطولات</h2>
+      <div class="toolbar">
+        <form id="leagueSearchForm" class="search" role="search" novalidate="novalidate">
+          <svg class="ic" aria-hidden="true"><use href="#i-search"></use></svg>
+          <input id="leagueSearch" name="q" type="search" maxlength="80" autocomplete="off" placeholder="ابحث باسم الدوري أو الدولة…" aria-label="ابحث عن بطولة"/>
+        </form>
+        <p id="leagueCount" class="result-count" aria-live="polite"></p>
+      </div>
+      <div id="leaguesGrid" class="league-cards" aria-busy="true"></div>
+    </section>
+    <section id="leagueDetail" aria-label="تفاصيل البطولة" hidden="hidden"></section>
+  </div>
+</main>
+<div id="siteFooter"></div>
+<script src="config.js"></script>
+<script src="assets/js/api-client.js"></script>
+<script src="assets/js/data-service.js"></script>
+<script src="assets/js/mock-data.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/onside-player.js"></script>
+<script src="assets/js/clappr-player.js"></script>
+<script src="assets/js/pages.js"></script>
+</body>
+</html>

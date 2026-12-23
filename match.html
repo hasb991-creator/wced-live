@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="theme-color" content="#050e14"/>
+<title>تفاصيل المباراة</title>
+<link rel="icon" href="assets/logo.jpg"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet"/>
+<script>
+try {
+  var t = localStorage.getItem('onside-theme');
+  if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+} catch (e) {}
+</script>
+<link rel="stylesheet" href="assets/css/style.css"/>
+</head>
+<body class="onside-body match-page" data-page="match">
+<a class="skip-link" href="#matchRoot">تخطي إلى المحتوى</a>
+<div id="siteHeader"></div>
+<main id="matchRoot" class="container match-content" data-page="match" data-route-panel="match">
+  <nav class="crumbs" aria-label="مسار التصفح" style="color:var(--muted)"><a data-route-link="home" href="index.html">الرئيسية</a><span aria-hidden="true">/</span><a data-route-link="schedule" href="schedule.html">جدول المباريات</a><span aria-hidden="true">/</span><span id="mCrumb" aria-current="page">تفاصيل المباراة</span></nav>
+  <div class="data-notice" data-notice="data-notice"></div>
+  <div id="matchState"></div>
+  <div id="matchContent" hidden="hidden">
+    <section class="match-hero" aria-labelledby="mTitle">
+      <span id="mEyebrow" class="eyebrow">—</span>
+      <h1 id="mTitle">تفاصيل المباراة</h1>
+      <div class="teams">
+        <div><div id="mHomeLogo" class="team-logo-slot"></div><h2 id="mHome">—</h2></div>
+        <div>
+          <div id="mScore" hidden="hidden"></div>
+          <strong id="mTime" class="match-time">--:--</strong>
+          <p id="mTimeNote">بتوقيت بغداد</p>
+        </div>
+        <div><div id="mAwayLogo" class="team-logo-slot"></div><h2 id="mAway">—</h2></div>
+      </div>
+      <div class="status-row"><span id="mStatusPill" class="status-pill"></span></div>
+    </section>
+
+    <section id="mpShell" class="mp-shell" aria-label="مشغّل البث">
+      <div id="mpViewers" class="mp-viewers" hidden="hidden"><span class="live-dot" aria-hidden="true"></span><span>يشاهدون البث الآن:</span><b id="mpViewersCount">1</b></div>
+      <div id="mpServers" class="mp-servers" hidden="hidden"></div>
+      <div id="player" class="player-placeholder" role="region" aria-label="مساحة المشغل — جاري التحميل" aria-busy="true">جاري تحميل البث…</div>
+      <button id="mpRefresh" class="mp-refresh" type="button" hidden="hidden">تحديث السيرفر</button>
+      <p id="mServersNote" class="mp-note">جاري تحميل مصادر المشاهدة…</p>
+    </section>
+
+    <section class="panel match-facts" aria-label="معلومات المباراة">
+      <div class="info-grid">
+        <div><small>البطولة</small><b id="mLeague">—</b></div>
+        <div><small>التاريخ والوقت (بغداد)</small><b id="mDate">—</b></div>
+        <div><small>الملعب</small><b id="mVenue">—</b></div>
+        <div><small>الجولة</small><b id="mRound">—</b></div>
+        <div><small>القناة الناقلة</small><b id="mChannel">غير متوفر</b></div>
+        <div><small>الحالة</small><b id="mStatus">—</b></div>
+      </div>
+      <div class="match-facts-actions"><button id="matchRefresh" class="btn btn-ghost" type="button"><svg class="ic spin" aria-hidden="true"><use href="#i-refresh"></use></svg>تحديث بيانات المباراة</button></div>
+    </section>
+
+    <div class="two-panels">
+      <section class="panel" aria-labelledby="lineupTitle">
+        <h2 id="lineupTitle"><svg class="ic"><use href="#i-users"></use></svg>التشكيلة <small>اضغط على النادي لعرض ملعبه</small></h2>
+        <div id="mLineups"></div>
+      </section>
+      <section class="panel" aria-labelledby="eventsTitle">
+        <h2 id="eventsTitle"><svg class="ic"><use href="#i-pulse"></use></svg>أحداث المباراة <small>كل فريق في جهته — الأحدث أولاً</small></h2>
+        <div id="mEvents"></div>
+      </section>
+    </div>
+
+    <section id="mStatsPanel" class="panel" aria-labelledby="statsTitle">
+      <h2 id="statsTitle"><svg class="ic"><use href="#i-pulse"></use></svg>إحصاءات المباراة</h2>
+      <div id="mStats"></div>
+    </section>
+
+    <section class="panel details" aria-labelledby="detailsTitle">
+      <h2 id="detailsTitle">تفاصيل المباراة</h2>
+      <p id="mDetailsText"></p>
+    </section>
+
+    <section class="panel" aria-label="وسوم"><div id="mTags" class="tags"></div></section>
+
+    <section class="panel" aria-labelledby="relatedTitle">
+      <h2 id="relatedTitle"><svg class="ic"><use href="#i-link"></use></svg>مباريات اليوم ذاته</h2>
+      <div id="mRelated" class="related-list"></div>
+    </section>
+  </div>
+</main>
+<div id="siteFooter"></div>
+<script src="config.js"></script>
+<script src="assets/js/api-client.js"></script>
+<script src="assets/js/data-service.js"></script>
+<script src="assets/js/mock-data.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/onside-player.js"></script>
+<script src="assets/js/clappr-player.js"></script>
+<script src="assets/js/pages.js"></script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="theme-color" content="#050e14"/>
+<title>ويكد لايف | مباريات اليوم ونتائج مباشرة • جدول المباريات بتوقيت بغداد</title>
+<meta name="description" content="تابع مباريات اليوم ونتائجها وجدول المباريات بتوقيت بغداد، مع صفحة مستقلة لكل مباراة ومشغل بث مباشر متعدد السيرفرات."/>
+<link rel="icon" href="assets/logo.jpg"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet"/>
+<script>
+try {
+  var t = localStorage.getItem('onside-theme');
+  if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+} catch (e) {}
+</script>
+<link rel="stylesheet" href="assets/css/style.css"/>
+</head>
+<body class="onside-body" data-page="home">
+<a class="skip-link" href="#main">تخطي إلى المحتوى</a>
+<div id="siteHeader">
+  <noscript><nav><a href="index.html">الرئيسية</a> <a href="leagues.html">الدوريات</a> <a href="schedule.html">جدول المباريات</a> <a href="news.html">الأخبار</a> <a href="match.html">تفاصيل المباراة</a></nav></noscript>
+</div>
+<main id="main" data-page="home" data-route-panel="home">
+  <h1 class="sr-only">ويكد لايف — مباريات اليوم ونتائج المباريات وجدول مباريات كرة القدم بتوقيت بغداد</h1>
+  <section id="hero" class="hero" aria-label="المباراة المميزة" aria-roledescription="carousel">
+    <div id="heroStage" class="hero-stage" aria-live="off">
+      <noscript><p class="empty-state">فعّل JavaScript لعرض المباراة المميزة.</p></noscript>
+    </div>
+    <div class="hero-rail">
+      <div class="container rail-inner">
+        <div id="railThumbs" class="rail-thumbs" role="group" aria-label="اختيار المباراة المميزة"></div>
+        <div class="rail-ctrl">
+          <button id="heroPrev" type="button" aria-label="الشريحة السابقة"><svg class="ic"><use href="#i-chev-r"></use></svg></button>
+          <button id="heroToggle" type="button" aria-label="إيقاف التشغيل التلقائي"><svg class="ic"><use href="#i-pause"></use></svg></button>
+          <button id="heroNext" type="button" aria-label="الشريحة التالية"><svg class="ic"><use href="#i-chev-l"></use></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="data-notice" data-notice="data-notice" style="margin-top:28px"></div>
+
+    <section id="today" class="section" aria-labelledby="todayTitle">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow"><svg class="ic"><use href="#i-radio"></use></svg>جدول المباريات</span>
+          <h2 id="todayTitle">مباريات اليوم</h2>
+          <p>مباريات اليوم مقسّمة حسب البطولة — الجدول الكامل في صفحة مستقلة.</p>
+        </div>
+        <div class="head-actions">
+          <div id="todayTabs" class="tabs" role="tablist" aria-label="تصفية المباريات">
+            <button id="tab-live" type="button" role="tab" aria-controls="todayGrid" aria-selected="false" data-filter="live" tabindex="-1"><span class="live-dot" aria-hidden="true"></span>مباشر <span class="count">0</span></button>
+            <button id="tab-tomorrow" type="button" role="tab" aria-controls="todayGrid" aria-selected="false" data-filter="tomorrow" tabindex="-1">مباريات الغد <span class="count">0</span></button>
+            <button id="tab-all" type="button" role="tab" aria-controls="todayGrid" aria-selected="true" data-filter="all">الكل <span class="count">0</span></button>
+          </div>
+          <a class="btn btn-ghost" data-route-link="schedule" href="schedule.html">الجدول الكامل <svg class="ic"><use href="#i-arrow-l"></use></svg></a>
+        </div>
+      </div>
+      <div id="todayGrid" class="today-groups" role="tabpanel" aria-labelledby="tab-all" aria-busy="true" tabindex="0"></div>
+    </section>
+
+    <section id="results" class="section" aria-labelledby="resultsTitle">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow"><svg class="ic"><use href="#i-trophy"></use></svg>النتائج</span>
+          <h2 id="resultsTitle">آخر نتائج المباريات</h2>
+          <p id="resultsNote">نتائج المباريات المنتهية خلال آخر أيام — بتوقيت بغداد.</p>
+        </div>
+        <a class="btn btn-ghost" data-route-link="schedule" data-route-query="day=yesterday&status=finished" href="schedule.html?day=yesterday&status=finished">أرشيف النتائج <svg class="ic"><use href="#i-arrow-l"></use></svg></a>
+      </div>
+      <div id="resultsDays" class="results-days" aria-live="polite"></div>
+    </section>
+
+    <section id="news" class="section" aria-labelledby="newsTitle">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow"><svg class="ic"><use href="#i-news"></use></svg>أخبار اليوم</span>
+          <h2 id="newsTitle">آخر الأخبار</h2>
+          <p>أحدث المواد المنشورة — الأرشيف الكامل في صفحة الأخبار.</p>
+        </div>
+        <a class="btn btn-ghost" data-route-link="news" href="news.html">كل الأخبار <svg class="ic"><use href="#i-arrow-l"></use></svg></a>
+      </div>
+      <div id="homeNews" class="news-grid"></div>
+    </section>
+
+    <section id="reviews" class="section reviews" aria-labelledby="reviewsTitle">
+      <span class="eyebrow"><svg class="ic fill"><use href="#i-star"></use></svg>REVIEWS<svg class="ic fill"><use href="#i-star"></use></svg></span>
+      <h2 id="reviewsTitle">تقييمات المستخدمين</h2>
+      <p>شارك رأيك في تجربة الموقع.</p>
+      <div class="review-score" aria-live="polite">
+        <strong id="scoreNum">0.0</strong>
+        <div class="meta">
+          <div id="scoreStars" class="stars-row" aria-hidden="true"></div>
+          <span id="scoreCount">0 تقييمات</span>
+        </div>
+      </div>
+      <form id="reviewForm" class="review-form" novalidate="novalidate">
+        <div class="review-form-head">
+          <h3>شاركنا رأيك</h3>
+          <small><svg class="ic"><use href="#i-globe"></use></svg>شارك تجربتك مع الموقع</small>
+        </div>
+        <div class="review-row">
+          <input id="rvName" name="name" type="text" maxlength="60" placeholder="اسمك" autocomplete="nickname" aria-label="اسمك" required="required"/>
+          <div id="rvRating" class="rating" role="radiogroup" aria-labelledby="ratingLbl"></div>
+        </div>
+        <textarea id="rvText" name="text" rows="4" maxlength="500" placeholder="اكتب تعليقك هنا..." aria-label="تعليقك" required="required"></textarea>
+        <div class="review-actions">
+          <button class="btn btn-primary btn-sm" type="submit"><svg class="ic"><use href="#i-send"></use></svg>إرسال التقييم</button>
+          <span id="rvCount" class="char-count">0/500</span>
+        </div>
+        <p id="reviewMessage" class="form-msg" role="status"></p>
+      </form>
+      <div id="localReviews" class="local-reviews" hidden="hidden"></div>
+    </section>
+
+    <section id="about" class="section seo" aria-labelledby="seoTitle">
+      <div class="seo-inner">
+        <h2 id="seoTitle">مباريات اليوم ونتائج المباريات وجدول كرة القدم بتوقيت بغداد</h2>
+        <p>موقع عربي لمتابعة كرة القدم: <a data-route-link="schedule" href="schedule.html">جدول مباريات اليوم والغد</a> مجمّعاً حسب البطولة، ونتائج المباريات فور انتهائها، وصفحة مستقلة لكل مباراة فيها الموعد والنتيجة والأحداث والتشكيلة والإحصاءات.</p>
+        <h3>الدوريات والبطولات</h3>
+        <p>تصفّح <a data-route-link="leagues" href="leagues.html">الدوريات والبطولات</a> لتصل إلى مباريات كل دوري ونتائجه وترتيبه، وتابع <a data-route-link="news" href="news.html">أخبار كرة القدم</a> ودليل المتابعة.</p>
+        <h3>أسئلة شائعة</h3>
+        <div class="faq">
+          <details>
+            <summary>ما هو توقيت المباريات في الموقع؟</summary>
+            <p>جميع المواعيد بتوقيت بغداد (GMT+3)، ويظهر على كل مباراة تاريخها وساعة انطلاقها.</p>
+          </details>
+          <details>
+            <summary>أين أجد نتائج مباريات الأمس أو أي يوم سابق؟</summary>
+            <p>في قسم «آخر نتائج المباريات» بالصفحة الرئيسية لآخر أيام، وفي <a data-route-link="schedule" href="schedule.html">جدول المباريات</a> باختيار التاريخ المطلوب.</p>
+          </details>
+          <details>
+            <summary>كيف أتابع مباراة معيّنة وأبدّل السيرفرات؟</summary>
+            <p>افتح المباراة من لوحة «مباريات اليوم» أو من الجدول لتصل إلى صفحتها الخاصة بالمشغل متعدد السيرفرات والنتيجة والأحداث والتشكيلة.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+<div id="siteFooter"></div>
+<script src="config.js"></script>
+<script src="assets/js/api-client.js"></script>
+<script src="assets/js/data-service.js"></script>
+<script src="assets/js/mock-data.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/onside-player.js"></script>
+<script src="assets/js/clappr-player.js"></script>
+<script src="assets/js/pages.js"></script>
+</body>
+</html>

@@ -1,0 +1,338 @@
+{
+  "site": {
+    "site_name": "ويكد لايف",
+    "site_accent": "بلس",
+    "site_brand_en": "WCED",
+    "site_tagline": "PREMIUM SPORTS STREAMING",
+    "site_description": "مباريات اليوم ونتائج المباريات وجدول كرة القدم بتوقيت بغداد مع بث مباشر وتفاصيل شاملة.",
+    "site_logo": "assets/logo.jpg",
+    "telegram_url": "https://t.me/WCEDLIVE",
+    "timezone": "Asia/Baghdad",
+    "timezone_label": "بغداد (GMT+3)"
+  },
+  "leagues": [
+    {
+      "id": "epl",
+      "name": "الدوري الإنجليزي الممتاز",
+      "nameEn": "Premier League",
+      "country": "إنجلترا",
+      "competition": "دوري",
+      "tone": "purple",
+      "logo": null,
+      "teamCount": 20,
+      "description": "متابعة مباريات الدوري الإنجليزي الممتاز والنتائج وجدول الترتيب لحظة بلحظة.",
+      "standings": [
+        { "rank": 1, "team": { "id": "epl-liv", "name": "ليفربول", "shortName": "LIV", "logo": null }, "played": 16, "won": 12, "drawn": 3, "lost": 1, "goalsFor": 37, "goalsAgainst": 14, "points": 39 },
+        { "rank": 2, "team": { "id": "epl-ars", "name": "أرسنال", "shortName": "ARS", "logo": null }, "played": 16, "won": 10, "drawn": 4, "lost": 2, "goalsFor": 33, "goalsAgainst": 15, "points": 34 },
+        { "rank": 3, "team": { "id": "epl-che", "name": "تشيلسي", "shortName": "CHE", "logo": null }, "played": 16, "won": 10, "drawn": 3, "lost": 3, "goalsFor": 35, "goalsAgainst": 19, "points": 33 },
+        { "rank": 4, "team": { "id": "epl-mci", "name": "مانشستر سيتي", "shortName": "MCI", "logo": null }, "played": 16, "won": 9, "drawn": 3, "lost": 4, "goalsFor": 30, "goalsAgainst": 21, "points": 30 }
+      ]
+    },
+    {
+      "id": "laliga",
+      "name": "الدوري الإسباني",
+      "nameEn": "La Liga",
+      "country": "إسبانيا",
+      "competition": "دوري",
+      "tone": "red",
+      "logo": null,
+      "teamCount": 20,
+      "description": "جدول مباريات الدوري الإسباني الليغا بتوقيت بغداد مع الإحصاءات والتشكيلات.",
+      "standings": [
+        { "rank": 1, "team": { "id": "esp-rma", "name": "ريال مدريد", "shortName": "RMA", "logo": null }, "played": 17, "won": 12, "drawn": 3, "lost": 2, "goalsFor": 38, "goalsAgainst": 15, "points": 39 },
+        { "rank": 2, "team": { "id": "esp-fcb", "name": "برشلونة", "shortName": "FCB", "logo": null }, "played": 17, "won": 12, "drawn": 2, "lost": 3, "goalsFor": 44, "goalsAgainst": 19, "points": 38 },
+        { "rank": 3, "team": { "id": "esp-atm", "name": "أتلتيكو مدريد", "shortName": "ATM", "logo": null }, "played": 17, "won": 11, "drawn": 4, "lost": 2, "goalsFor": 31, "goalsAgainst": 12, "points": 37 }
+      ]
+    },
+    {
+      "id": "ucl",
+      "name": "دوري أبطال أوروبا",
+      "nameEn": "Champions League",
+      "country": "أوروبا",
+      "competition": "كأس قارية",
+      "tone": "gold",
+      "logo": null,
+      "teamCount": 36,
+      "description": "أبرز قمم دوري أبطال أوروبا والنتائج المباشرة والبث المتعدد.",
+      "standings": [
+        { "rank": 1, "team": { "id": "ucl-bay", "name": "بايرن ميونخ", "shortName": "BAY", "logo": null }, "played": 6, "won": 5, "drawn": 0, "lost": 1, "goalsFor": 17, "goalsAgainst": 6, "points": 15 },
+        { "rank": 2, "team": { "id": "ucl-int", "name": "إنتر ميلان", "shortName": "INT", "logo": null }, "played": 6, "won": 4, "drawn": 1, "lost": 1, "goalsFor": 11, "goalsAgainst": 4, "points": 13 },
+        { "rank": 3, "team": { "id": "ucl-psg", "name": "باريس سان جيرمان", "shortName": "PSG", "logo": null }, "played": 6, "won": 3, "drawn": 1, "lost": 2, "goalsFor": 12, "goalsAgainst": 9, "points": 10 }
+      ]
+    },
+    {
+      "id": "superlig",
+      "name": "الدوري التركي الممتاز",
+      "nameEn": "Süper Lig",
+      "country": "تركيا",
+      "competition": "دوري",
+      "tone": "teal",
+      "logo": null,
+      "teamCount": 19,
+      "description": "تغطية شاملة لمواجهات الدوري التركي الممتاز وجدول الترتيب.",
+      "standings": [
+        { "rank": 1, "team": { "id": "tur-gal", "name": "غلطة سراي", "shortName": "GAL", "logo": null }, "played": 16, "won": 13, "drawn": 2, "lost": 1, "goalsFor": 42, "goalsAgainst": 16, "points": 41 },
+        { "rank": 2, "team": { "id": "tur-fen", "name": "فنربخشة", "shortName": "FEN", "logo": null }, "played": 16, "won": 11, "drawn": 3, "lost": 2, "goalsFor": 36, "goalsAgainst": 15, "points": 36 }
+      ]
+    },
+    {
+      "id": "seriea",
+      "name": "الدوري الإيطالي",
+      "nameEn": "Serie A",
+      "country": "إيطاليا",
+      "competition": "دوري",
+      "tone": "blue",
+      "logo": null,
+      "teamCount": 20,
+      "description": "مباريات الكالتشيو الإيطالي ونتائج كل جولة بتوقيت بغداد.",
+      "standings": [
+        { "rank": 1, "team": { "id": "ita-nap", "name": "نابولي", "shortName": "NAP", "logo": null }, "played": 16, "won": 12, "drawn": 2, "lost": 2, "goalsFor": 28, "goalsAgainst": 11, "points": 38 },
+        { "rank": 2, "team": { "id": "ita-acm", "name": "ميلان", "shortName": "ACM", "logo": null }, "played": 16, "won": 9, "drawn": 4, "lost": 3, "goalsFor": 26, "goalsAgainst": 16, "points": 31 }
+      ]
+    },
+    {
+      "id": "iraq",
+      "name": "دوري نجوم العراق",
+      "nameEn": "Iraq Stars League",
+      "country": "العراق",
+      "competition": "دوري",
+      "tone": "green",
+      "logo": null,
+      "teamCount": 20,
+      "description": "تغطية خاصة لمباريات دوري نجوم العراق والنتائج والأحداث.",
+      "standings": [
+        { "rank": 1, "team": { "id": "irq-shb", "name": "الشرطة", "shortName": "SHB", "logo": null }, "played": 12, "won": 9, "drawn": 2, "lost": 1, "goalsFor": 22, "goalsAgainst": 8, "points": 29 },
+        { "rank": 2, "team": { "id": "irq-qwa", "name": "القوة الجوية", "shortName": "QWA", "logo": null }, "played": 12, "won": 8, "drawn": 3, "lost": 1, "goalsFor": 20, "goalsAgainst": 9, "points": 27 }
+      ]
+    }
+  ],
+  "matches": [
+    {
+      "id": "2026-12-24-laliga-1",
+      "leagueId": "laliga",
+      "kickoff": "2026-12-24T18:00:00Z",
+      "status": "live",
+      "minute": 67,
+      "homeTeam": { "id": "esp-rma", "name": "ريال مدريد", "shortName": "RMA", "logo": null },
+      "awayTeam": { "id": "esp-fcb", "name": "برشلونة", "shortName": "FCB", "logo": null },
+      "homeScore": 2,
+      "awayScore": 1,
+      "venue": "سانتياغو برنابيو",
+      "round": "الجولة 18",
+      "channel": "beIN Sports 1 HD",
+      "featured": true,
+      "players": [
+        { "id": "srv1", "name": "سيرفر 1 (FHD)", "player_type": "onside", "embed_url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" },
+        { "id": "srv2", "name": "سيرفر 2 (Clappr)", "player_type": "clappr", "embed_url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" }
+      ],
+      "events": [
+        { "id": "e1", "minute": 14, "type": "goal", "teamSide": "home", "player": "فينيسيوس جونيور", "detail": "تمريرة حاسمة من بيلينغهام" },
+        { "id": "e2", "minute": 32, "type": "yellow", "teamSide": "away", "player": "غافي", "detail": "تدخل قوي" },
+        { "id": "e3", "minute": 41, "type": "goal", "teamSide": "away", "player": "روبرت ليفاندوفسكي", "detail": "تسديدة داخل المنطقة" },
+        { "id": "e4", "minute": 58, "type": "goal", "teamSide": "home", "player": "كيليان مبابي", "detail": "انطلاقة سريعة" }
+      ],
+      "statistics": [
+        { "key": "possession", "label": "الاستحواذ", "home": 48, "away": 52, "unit": "%" },
+        { "key": "shots", "label": "التسديدات", "home": 14, "away": 11, "unit": "" },
+        { "key": "shotsOnTarget", "label": "التسديدات على المرمى", "home": 7, "away": 5, "unit": "" },
+        { "key": "corners", "label": "الركنيات", "home": 6, "away": 4, "unit": "" }
+      ],
+      "lineups": {
+        "available": true,
+        "home": {
+          "formation": "4-3-3",
+          "starters": [
+            { "number": 1, "name": "تيبو كورتوا", "position": "حارس" },
+            { "number": 2, "name": "داني كارفاخال", "position": "مدافع" },
+            { "number": 3, "name": "إيدير ميليتاو", "position": "مدافع" },
+            { "number": 22, "name": "أنطونيو روديغر", "position": "مدافع" },
+            { "number": 23, "name": "فيرلان ميندي", "position": "مدافع" },
+            { "number": 8, "name": "فالفيردي", "position": "وسط" },
+            { "number": 14, "name": "تشواميني", "position": "وسط" },
+            { "number": 5, "name": "جود بيلينغهام", "position": "وسط" },
+            { "number": 11, "name": "رودريغو", "position": "جناح" },
+            { "number": 9, "name": "كيليان مبابي", "position": "مهاجم" },
+            { "number": 7, "name": "فينيسيوس جونيور", "position": "جناح" }
+          ],
+          "substitutes": [
+            { "number": 13, "name": "أندري لونين", "position": "حارس" },
+            { "number": 10, "name": "لوكا مودريتش", "position": "وسط" }
+          ]
+        },
+        "away": {
+          "formation": "4-3-3",
+          "starters": [
+            { "number": 13, "name": "إيناكي بينيا", "position": "حارس" },
+            { "number": 23, "name": "جول كوندي", "position": "مدافع" },
+            { "number": 2, "name": "باو كوبارسي", "position": "مدافع" },
+            { "number": 5, "name": "إنيغو مارتينيز", "position": "مدافع" },
+            { "number": 3, "name": "أليخاندرو بالدي", "position": "مدافع" },
+            { "number": 8, "name": "بيدري", "position": "وسط" },
+            { "number": 17, "name": "مارك كاسادو", "position": "وسط" },
+            { "number": 6, "name": "غافي", "position": "وسط" },
+            { "number": 19, "name": "لامين يامال", "position": "جناح" },
+            { "number": 9, "name": "ليفاندوفسكي", "position": "مهاجم" },
+            { "number": 11, "name": "رافينيا", "position": "جناح" }
+          ],
+          "substitutes": [
+            { "number": 20, "name": "داني أولمو", "position": "وسط" },
+            { "number": 7, "name": "فيران توريس", "position": "مهاجم" }
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-24-epl-1",
+      "leagueId": "epl",
+      "kickoff": "2026-12-24T16:30:00Z",
+      "status": "live",
+      "minute": 54,
+      "homeTeam": { "id": "epl-ars", "name": "أرسنال", "shortName": "ARS", "logo": null },
+      "awayTeam": { "id": "epl-mci", "name": "مانشستر سيتي", "shortName": "MCI", "logo": null },
+      "homeScore": 1,
+      "awayScore": 1,
+      "venue": "ملعب الإمارات",
+      "round": "الجولة 17",
+      "channel": "beIN Sports 2 HD",
+      "featured": true,
+      "players": [
+        { "id": "epl-s1", "name": "سيرفر 1 (FHD)", "player_type": "onside", "embed_url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" }
+      ],
+      "events": [
+        { "id": "ee1", "minute": 22, "type": "goal", "teamSide": "away", "player": "إيرلينغ هالاند", "detail": "رأسية متقنة" },
+        { "id": "ee2", "minute": 48, "type": "goal", "teamSide": "home", "player": "بوكايو ساكا", "detail": "تسديدة قوية" }
+      ],
+      "statistics": [
+        { "key": "possession", "label": "الاستحواذ", "home": 45, "away": 55, "unit": "%" },
+        { "key": "shots", "label": "التسديدات", "home": 10, "away": 12, "unit": "" }
+      ]
+    },
+    {
+      "id": "2026-12-24-ucl-1",
+      "leagueId": "ucl",
+      "kickoff": "2026-12-24T20:00:00Z",
+      "status": "scheduled",
+      "minute": null,
+      "homeTeam": { "id": "ucl-bay", "name": "بايرن ميونخ", "shortName": "BAY", "logo": null },
+      "awayTeam": { "id": "ucl-psg", "name": "باريس سان جيرمان", "shortName": "PSG", "logo": null },
+      "homeScore": null,
+      "awayScore": null,
+      "venue": "أليانز أرينا",
+      "round": "دور المجموعات",
+      "channel": "beIN Sports 3 HD",
+      "featured": true,
+      "players": [
+        { "id": "ucl-s1", "name": "سيرفر 1 (FHD)", "player_type": "onside", "embed_url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" }
+      ]
+    },
+    {
+      "id": "2026-12-24-iraq-1",
+      "leagueId": "iraq",
+      "kickoff": "2026-12-24T15:00:00Z",
+      "status": "scheduled",
+      "minute": null,
+      "homeTeam": { "id": "irq-shb", "name": "الشرطة", "shortName": "SHB", "logo": null },
+      "awayTeam": { "id": "irq-qwa", "name": "القوة الجوية", "shortName": "QWA", "logo": null },
+      "homeScore": null,
+      "awayScore": null,
+      "venue": "ملعب الشعب الدولي",
+      "round": "الجولة 13",
+      "channel": "العراقية الرياضية",
+      "featured": false,
+      "players": []
+    },
+    {
+      "id": "2026-12-25-epl-2",
+      "leagueId": "epl",
+      "kickoff": "2026-12-25T16:30:00Z",
+      "status": "scheduled",
+      "minute": null,
+      "homeTeam": { "id": "epl-liv", "name": "ليفربول", "shortName": "LIV", "logo": null },
+      "awayTeam": { "id": "epl-che", "name": "تشيلسي", "shortName": "CHE", "logo": null },
+      "homeScore": null,
+      "awayScore": null,
+      "venue": "ملعب أنفيلد",
+      "round": "الجولة 17",
+      "channel": "beIN Sports 1 HD",
+      "featured": false,
+      "players": []
+    },
+    {
+      "id": "2026-12-23-ucl-2",
+      "leagueId": "ucl",
+      "kickoff": "2026-12-23T20:00:00Z",
+      "status": "finished",
+      "minute": 90,
+      "homeTeam": { "id": "ucl-int", "name": "إنتر ميلان", "shortName": "INT", "logo": null },
+      "awayTeam": { "id": "ucl-bvb", "name": "بوروسيا دورتموند", "shortName": "BVB", "logo": null },
+      "homeScore": 3,
+      "awayScore": 1,
+      "venue": "جوزيبي مياتزا",
+      "round": "الجولة 6",
+      "channel": "beIN Sports 2 HD",
+      "featured": false,
+      "finishedAt": "2026-12-23T21:55:00Z",
+      "players": []
+    },
+    {
+      "id": "2026-12-23-superlig-2",
+      "leagueId": "superlig",
+      "kickoff": "2026-12-23T16:00:00Z",
+      "status": "finished",
+      "minute": 90,
+      "homeTeam": { "id": "tur-gal", "name": "غلطة سراي", "shortName": "GAL", "logo": null },
+      "awayTeam": { "id": "tur-fen", "name": "فنربخشة", "shortName": "FEN", "logo": null },
+      "homeScore": 2,
+      "awayScore": 1,
+      "venue": "رامس بارك",
+      "round": "الجولة 17",
+      "channel": "beIN Sports Turkiye",
+      "featured": false,
+      "finishedAt": "2026-12-23T18:00:00Z",
+      "players": []
+    }
+  ],
+  "news": [
+    {
+      "slug": "guide-weekly-schedule",
+      "title": "كيف تتابع جدول المباريات الأسبوعي بسهولة",
+      "excerpt": "دليل عملي لاستخدام صفحة جدول المباريات والفلاتر حسب اليوم والحالة والبطولة.",
+      "category": "أدلة",
+      "tone": "teal",
+      "image": null,
+      "author": "فريق التحرير",
+      "publishedAt": "2026-12-24T06:00:00Z",
+      "body": [
+        "تتيح صفحة جدول المباريات استعراض كافة المواجهات بتوقيت بغداد (GMT+3) مع أزرار سريعة لليوم والغد والأمس ومنتقي تاريخ مخصص.",
+        "يمكنك التصفية بين المباريات المباشرة والقادمة والمنتهية بضغطة واحدة، كما يمكنك التصفية حسب البطولة من صفحة الدوريات."
+      ]
+    },
+    {
+      "slug": "live-player-servers",
+      "title": "مشغل بث متعدد السيرفرات وجودة متكيفة مع الإنترنت",
+      "excerpt": "شرح مزايا المشغل الاحترافي: اختيار السيرفر، ضبط الدقة، وتقليل التأخير.",
+      "category": "شرح",
+      "tone": "purple",
+      "image": null,
+      "author": "القسم التقني",
+      "publishedAt": "2026-12-24T05:00:00Z",
+      "body": [
+        "يدعم الموقع تشغيل البث المباشر عبر عدة سيرفرات احتياطية لكل مباراة لضمان استمرارية المشاهدة بدون انقطاع.",
+        "في شريط التحكم بالمشغل يمكنك اختيار الجودة المناسبة لسرعة اتصالك أو تفعيل وضع الجودة التلقائية."
+      ]
+    },
+    {
+      "slug": "league-directory-intro",
+      "title": "تعرّف على دليل الدوريات والترتيب التفاعلي",
+      "excerpt": "جولة سريعة في صفحة الدوريات والبحث والوصول إلى جدول ترتيب الفرق.",
+      "category": "أدلة",
+      "tone": "blue",
+      "image": null,
+      "author": "فريق التحرير",
+      "publishedAt": "2026-12-23T11:00:00Z",
+      "body": [
+        "تضم صفحة الدوريات كافة البطولات العربية والأوروبية الكبرى مع إمكانية البحث الفوري بالاسم أو الدولة."
+      ]
+    }
+  ]
+}
