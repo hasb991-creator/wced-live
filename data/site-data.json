@@ -1,338 +1,1724 @@
 {
-  "site": {
-    "site_name": "ويكد لايف",
-    "site_accent": "بلس",
-    "site_brand_en": "WCED",
-    "site_tagline": "PREMIUM SPORTS STREAMING",
-    "site_description": "مباريات اليوم ونتائج المباريات وجدول كرة القدم بتوقيت بغداد مع بث مباشر وتفاصيل شاملة.",
-    "site_logo": "assets/logo.jpg",
-    "telegram_url": "https://t.me/WCEDLIVE",
-    "timezone": "Asia/Baghdad",
-    "timezone_label": "بغداد (GMT+3)"
-  },
-  "leagues": [
-    {
-      "id": "epl",
-      "name": "الدوري الإنجليزي الممتاز",
-      "nameEn": "Premier League",
-      "country": "إنجلترا",
-      "competition": "دوري",
-      "tone": "purple",
-      "logo": null,
-      "teamCount": 20,
-      "description": "متابعة مباريات الدوري الإنجليزي الممتاز والنتائج وجدول الترتيب لحظة بلحظة.",
-      "standings": [
-        { "rank": 1, "team": { "id": "epl-liv", "name": "ليفربول", "shortName": "LIV", "logo": null }, "played": 16, "won": 12, "drawn": 3, "lost": 1, "goalsFor": 37, "goalsAgainst": 14, "points": 39 },
-        { "rank": 2, "team": { "id": "epl-ars", "name": "أرسنال", "shortName": "ARS", "logo": null }, "played": 16, "won": 10, "drawn": 4, "lost": 2, "goalsFor": 33, "goalsAgainst": 15, "points": 34 },
-        { "rank": 3, "team": { "id": "epl-che", "name": "تشيلسي", "shortName": "CHE", "logo": null }, "played": 16, "won": 10, "drawn": 3, "lost": 3, "goalsFor": 35, "goalsAgainst": 19, "points": 33 },
-        { "rank": 4, "team": { "id": "epl-mci", "name": "مانشستر سيتي", "shortName": "MCI", "logo": null }, "played": 16, "won": 9, "drawn": 3, "lost": 4, "goalsFor": 30, "goalsAgainst": 21, "points": 30 }
-      ]
+    "site": {
+        "site_name": "ويكد لايف",
+        "site_accent": "بلس",
+        "site_brand_en": "WCED",
+        "site_tagline": "PREMIUM SPORTS STREAMING",
+        "site_description": "مباريات اليوم ونتائج المباريات وجدول كرة القدم بتوقيت بغداد مع بث مباشر وتفاصيل شاملة.",
+        "site_logo": "assets/logo.jpg",
+        "telegram_url": "https://t.me/WCEDLIVE",
+        "timezone": "Asia/Baghdad",
+        "timezone_label": "بغداد (GMT+3)"
     },
-    {
-      "id": "laliga",
-      "name": "الدوري الإسباني",
-      "nameEn": "La Liga",
-      "country": "إسبانيا",
-      "competition": "دوري",
-      "tone": "red",
-      "logo": null,
-      "teamCount": 20,
-      "description": "جدول مباريات الدوري الإسباني الليغا بتوقيت بغداد مع الإحصاءات والتشكيلات.",
-      "standings": [
-        { "rank": 1, "team": { "id": "esp-rma", "name": "ريال مدريد", "shortName": "RMA", "logo": null }, "played": 17, "won": 12, "drawn": 3, "lost": 2, "goalsFor": 38, "goalsAgainst": 15, "points": 39 },
-        { "rank": 2, "team": { "id": "esp-fcb", "name": "برشلونة", "shortName": "FCB", "logo": null }, "played": 17, "won": 12, "drawn": 2, "lost": 3, "goalsFor": 44, "goalsAgainst": 19, "points": 38 },
-        { "rank": 3, "team": { "id": "esp-atm", "name": "أتلتيكو مدريد", "shortName": "ATM", "logo": null }, "played": 17, "won": 11, "drawn": 4, "lost": 2, "goalsFor": 31, "goalsAgainst": 12, "points": 37 }
-      ]
-    },
-    {
-      "id": "ucl",
-      "name": "دوري أبطال أوروبا",
-      "nameEn": "Champions League",
-      "country": "أوروبا",
-      "competition": "كأس قارية",
-      "tone": "gold",
-      "logo": null,
-      "teamCount": 36,
-      "description": "أبرز قمم دوري أبطال أوروبا والنتائج المباشرة والبث المتعدد.",
-      "standings": [
-        { "rank": 1, "team": { "id": "ucl-bay", "name": "بايرن ميونخ", "shortName": "BAY", "logo": null }, "played": 6, "won": 5, "drawn": 0, "lost": 1, "goalsFor": 17, "goalsAgainst": 6, "points": 15 },
-        { "rank": 2, "team": { "id": "ucl-int", "name": "إنتر ميلان", "shortName": "INT", "logo": null }, "played": 6, "won": 4, "drawn": 1, "lost": 1, "goalsFor": 11, "goalsAgainst": 4, "points": 13 },
-        { "rank": 3, "team": { "id": "ucl-psg", "name": "باريس سان جيرمان", "shortName": "PSG", "logo": null }, "played": 6, "won": 3, "drawn": 1, "lost": 2, "goalsFor": 12, "goalsAgainst": 9, "points": 10 }
-      ]
-    },
-    {
-      "id": "superlig",
-      "name": "الدوري التركي الممتاز",
-      "nameEn": "Süper Lig",
-      "country": "تركيا",
-      "competition": "دوري",
-      "tone": "teal",
-      "logo": null,
-      "teamCount": 19,
-      "description": "تغطية شاملة لمواجهات الدوري التركي الممتاز وجدول الترتيب.",
-      "standings": [
-        { "rank": 1, "team": { "id": "tur-gal", "name": "غلطة سراي", "shortName": "GAL", "logo": null }, "played": 16, "won": 13, "drawn": 2, "lost": 1, "goalsFor": 42, "goalsAgainst": 16, "points": 41 },
-        { "rank": 2, "team": { "id": "tur-fen", "name": "فنربخشة", "shortName": "FEN", "logo": null }, "played": 16, "won": 11, "drawn": 3, "lost": 2, "goalsFor": 36, "goalsAgainst": 15, "points": 36 }
-      ]
-    },
-    {
-      "id": "seriea",
-      "name": "الدوري الإيطالي",
-      "nameEn": "Serie A",
-      "country": "إيطاليا",
-      "competition": "دوري",
-      "tone": "blue",
-      "logo": null,
-      "teamCount": 20,
-      "description": "مباريات الكالتشيو الإيطالي ونتائج كل جولة بتوقيت بغداد.",
-      "standings": [
-        { "rank": 1, "team": { "id": "ita-nap", "name": "نابولي", "shortName": "NAP", "logo": null }, "played": 16, "won": 12, "drawn": 2, "lost": 2, "goalsFor": 28, "goalsAgainst": 11, "points": 38 },
-        { "rank": 2, "team": { "id": "ita-acm", "name": "ميلان", "shortName": "ACM", "logo": null }, "played": 16, "won": 9, "drawn": 4, "lost": 3, "goalsFor": 26, "goalsAgainst": 16, "points": 31 }
-      ]
-    },
-    {
-      "id": "iraq",
-      "name": "دوري نجوم العراق",
-      "nameEn": "Iraq Stars League",
-      "country": "العراق",
-      "competition": "دوري",
-      "tone": "green",
-      "logo": null,
-      "teamCount": 20,
-      "description": "تغطية خاصة لمباريات دوري نجوم العراق والنتائج والأحداث.",
-      "standings": [
-        { "rank": 1, "team": { "id": "irq-shb", "name": "الشرطة", "shortName": "SHB", "logo": null }, "played": 12, "won": 9, "drawn": 2, "lost": 1, "goalsFor": 22, "goalsAgainst": 8, "points": 29 },
-        { "rank": 2, "team": { "id": "irq-qwa", "name": "القوة الجوية", "shortName": "QWA", "logo": null }, "played": 12, "won": 8, "drawn": 3, "lost": 1, "goalsFor": 20, "goalsAgainst": 9, "points": 27 }
-      ]
-    }
-  ],
-  "matches": [
-    {
-      "id": "2026-12-24-laliga-1",
-      "leagueId": "laliga",
-      "kickoff": "2026-12-24T18:00:00Z",
-      "status": "live",
-      "minute": 67,
-      "homeTeam": { "id": "esp-rma", "name": "ريال مدريد", "shortName": "RMA", "logo": null },
-      "awayTeam": { "id": "esp-fcb", "name": "برشلونة", "shortName": "FCB", "logo": null },
-      "homeScore": 2,
-      "awayScore": 1,
-      "venue": "سانتياغو برنابيو",
-      "round": "الجولة 18",
-      "channel": "beIN Sports 1 HD",
-      "featured": true,
-      "players": [
-        { "id": "srv1", "name": "سيرفر 1 (FHD)", "player_type": "onside", "embed_url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" },
-        { "id": "srv2", "name": "سيرفر 2 (Clappr)", "player_type": "clappr", "embed_url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" }
-      ],
-      "events": [
-        { "id": "e1", "minute": 14, "type": "goal", "teamSide": "home", "player": "فينيسيوس جونيور", "detail": "تمريرة حاسمة من بيلينغهام" },
-        { "id": "e2", "minute": 32, "type": "yellow", "teamSide": "away", "player": "غافي", "detail": "تدخل قوي" },
-        { "id": "e3", "minute": 41, "type": "goal", "teamSide": "away", "player": "روبرت ليفاندوفسكي", "detail": "تسديدة داخل المنطقة" },
-        { "id": "e4", "minute": 58, "type": "goal", "teamSide": "home", "player": "كيليان مبابي", "detail": "انطلاقة سريعة" }
-      ],
-      "statistics": [
-        { "key": "possession", "label": "الاستحواذ", "home": 48, "away": 52, "unit": "%" },
-        { "key": "shots", "label": "التسديدات", "home": 14, "away": 11, "unit": "" },
-        { "key": "shotsOnTarget", "label": "التسديدات على المرمى", "home": 7, "away": 5, "unit": "" },
-        { "key": "corners", "label": "الركنيات", "home": 6, "away": 4, "unit": "" }
-      ],
-      "lineups": {
-        "available": true,
-        "home": {
-          "formation": "4-3-3",
-          "starters": [
-            { "number": 1, "name": "تيبو كورتوا", "position": "حارس" },
-            { "number": 2, "name": "داني كارفاخال", "position": "مدافع" },
-            { "number": 3, "name": "إيدير ميليتاو", "position": "مدافع" },
-            { "number": 22, "name": "أنطونيو روديغر", "position": "مدافع" },
-            { "number": 23, "name": "فيرلان ميندي", "position": "مدافع" },
-            { "number": 8, "name": "فالفيردي", "position": "وسط" },
-            { "number": 14, "name": "تشواميني", "position": "وسط" },
-            { "number": 5, "name": "جود بيلينغهام", "position": "وسط" },
-            { "number": 11, "name": "رودريغو", "position": "جناح" },
-            { "number": 9, "name": "كيليان مبابي", "position": "مهاجم" },
-            { "number": 7, "name": "فينيسيوس جونيور", "position": "جناح" }
-          ],
-          "substitutes": [
-            { "number": 13, "name": "أندري لونين", "position": "حارس" },
-            { "number": 10, "name": "لوكا مودريتش", "position": "وسط" }
-          ]
+    "leagues": [
+        {
+            "id": "epl",
+            "name": "الدوري الإنجليزي الممتاز",
+            "nameEn": "Premier League",
+            "country": "إنجلترا",
+            "competition": "دوري",
+            "tone": "purple",
+            "logo": null,
+            "teamCount": 20,
+            "description": "متابعة مباريات الدوري الإنجليزي الممتاز والنتائج وجدول الترتيب لحظة بلحظة.",
+            "standings": [
+                {
+                    "rank": 1,
+                    "team": {
+                        "id": "epl-liv",
+                        "name": "ليفربول",
+                        "shortName": "LIV",
+                        "logo": null
+                    },
+                    "played": 16,
+                    "won": 12,
+                    "drawn": 3,
+                    "lost": 1,
+                    "goalsFor": 37,
+                    "goalsAgainst": 14,
+                    "points": 39
+                },
+                {
+                    "rank": 2,
+                    "team": {
+                        "id": "epl-ars",
+                        "name": "أرسنال",
+                        "shortName": "ARS",
+                        "logo": null
+                    },
+                    "played": 16,
+                    "won": 10,
+                    "drawn": 4,
+                    "lost": 2,
+                    "goalsFor": 33,
+                    "goalsAgainst": 15,
+                    "points": 34
+                },
+                {
+                    "rank": 3,
+                    "team": {
+                        "id": "epl-che",
+                        "name": "تشيلسي",
+                        "shortName": "CHE",
+                        "logo": null
+                    },
+                    "played": 16,
+                    "won": 10,
+                    "drawn": 3,
+                    "lost": 3,
+                    "goalsFor": 35,
+                    "goalsAgainst": 19,
+                    "points": 33
+                },
+                {
+                    "rank": 4,
+                    "team": {
+                        "id": "epl-mci",
+                        "name": "مانشستر سيتي",
+                        "shortName": "MCI",
+                        "logo": null
+                    },
+                    "played": 16,
+                    "won": 9,
+                    "drawn": 3,
+                    "lost": 4,
+                    "goalsFor": 30,
+                    "goalsAgainst": 21,
+                    "points": 30
+                }
+            ]
         },
-        "away": {
-          "formation": "4-3-3",
-          "starters": [
-            { "number": 13, "name": "إيناكي بينيا", "position": "حارس" },
-            { "number": 23, "name": "جول كوندي", "position": "مدافع" },
-            { "number": 2, "name": "باو كوبارسي", "position": "مدافع" },
-            { "number": 5, "name": "إنيغو مارتينيز", "position": "مدافع" },
-            { "number": 3, "name": "أليخاندرو بالدي", "position": "مدافع" },
-            { "number": 8, "name": "بيدري", "position": "وسط" },
-            { "number": 17, "name": "مارك كاسادو", "position": "وسط" },
-            { "number": 6, "name": "غافي", "position": "وسط" },
-            { "number": 19, "name": "لامين يامال", "position": "جناح" },
-            { "number": 9, "name": "ليفاندوفسكي", "position": "مهاجم" },
-            { "number": 11, "name": "رافينيا", "position": "جناح" }
-          ],
-          "substitutes": [
-            { "number": 20, "name": "داني أولمو", "position": "وسط" },
-            { "number": 7, "name": "فيران توريس", "position": "مهاجم" }
-          ]
+        {
+            "id": "laliga",
+            "name": "الدوري الإسباني",
+            "nameEn": "La Liga",
+            "country": "إسبانيا",
+            "competition": "دوري",
+            "tone": "red",
+            "logo": null,
+            "teamCount": 20,
+            "description": "جدول مباريات الدوري الإسباني الليغا بتوقيت بغداد مع الإحصاءات والتشكيلات.",
+            "standings": [
+                {
+                    "rank": 1,
+                    "team": {
+                        "id": "esp-rma",
+                        "name": "ريال مدريد",
+                        "shortName": "RMA",
+                        "logo": null
+                    },
+                    "played": 17,
+                    "won": 12,
+                    "drawn": 3,
+                    "lost": 2,
+                    "goalsFor": 38,
+                    "goalsAgainst": 15,
+                    "points": 39
+                },
+                {
+                    "rank": 2,
+                    "team": {
+                        "id": "esp-fcb",
+                        "name": "برشلونة",
+                        "shortName": "FCB",
+                        "logo": null
+                    },
+                    "played": 17,
+                    "won": 12,
+                    "drawn": 2,
+                    "lost": 3,
+                    "goalsFor": 44,
+                    "goalsAgainst": 19,
+                    "points": 38
+                },
+                {
+                    "rank": 3,
+                    "team": {
+                        "id": "esp-atm",
+                        "name": "أتلتيكو مدريد",
+                        "shortName": "ATM",
+                        "logo": null
+                    },
+                    "played": 17,
+                    "won": 11,
+                    "drawn": 4,
+                    "lost": 2,
+                    "goalsFor": 31,
+                    "goalsAgainst": 12,
+                    "points": 37
+                }
+            ]
+        },
+        {
+            "id": "ucl",
+            "name": "دوري أبطال أوروبا",
+            "nameEn": "Champions League",
+            "country": "أوروبا",
+            "competition": "كأس قارية",
+            "tone": "gold",
+            "logo": null,
+            "teamCount": 36,
+            "description": "أبرز قمم دوري أبطال أوروبا والنتائج المباشرة والبث المتعدد.",
+            "standings": [
+                {
+                    "rank": 1,
+                    "team": {
+                        "id": "ucl-bay",
+                        "name": "بايرن ميونخ",
+                        "shortName": "BAY",
+                        "logo": null
+                    },
+                    "played": 6,
+                    "won": 5,
+                    "drawn": 0,
+                    "lost": 1,
+                    "goalsFor": 17,
+                    "goalsAgainst": 6,
+                    "points": 15
+                },
+                {
+                    "rank": 2,
+                    "team": {
+                        "id": "ucl-int",
+                        "name": "إنتر ميلان",
+                        "shortName": "INT",
+                        "logo": null
+                    },
+                    "played": 6,
+                    "won": 4,
+                    "drawn": 1,
+                    "lost": 1,
+                    "goalsFor": 11,
+                    "goalsAgainst": 4,
+                    "points": 13
+                },
+                {
+                    "rank": 3,
+                    "team": {
+                        "id": "ucl-psg",
+                        "name": "باريس سان جيرمان",
+                        "shortName": "PSG",
+                        "logo": null
+                    },
+                    "played": 6,
+                    "won": 3,
+                    "drawn": 1,
+                    "lost": 2,
+                    "goalsFor": 12,
+                    "goalsAgainst": 9,
+                    "points": 10
+                }
+            ]
+        },
+        {
+            "id": "superlig",
+            "name": "الدوري التركي الممتاز",
+            "nameEn": "Süper Lig",
+            "country": "تركيا",
+            "competition": "دوري",
+            "tone": "teal",
+            "logo": null,
+            "teamCount": 19,
+            "description": "تغطية شاملة لمواجهات الدوري التركي الممتاز وجدول الترتيب.",
+            "standings": [
+                {
+                    "rank": 1,
+                    "team": {
+                        "id": "tur-gal",
+                        "name": "غلطة سراي",
+                        "shortName": "GAL",
+                        "logo": null
+                    },
+                    "played": 16,
+                    "won": 13,
+                    "drawn": 2,
+                    "lost": 1,
+                    "goalsFor": 42,
+                    "goalsAgainst": 16,
+                    "points": 41
+                },
+                {
+                    "rank": 2,
+                    "team": {
+                        "id": "tur-fen",
+                        "name": "فنربخشة",
+                        "shortName": "FEN",
+                        "logo": null
+                    },
+                    "played": 16,
+                    "won": 11,
+                    "drawn": 3,
+                    "lost": 2,
+                    "goalsFor": 36,
+                    "goalsAgainst": 15,
+                    "points": 36
+                }
+            ]
+        },
+        {
+            "id": "seriea",
+            "name": "الدوري الإيطالي",
+            "nameEn": "Serie A",
+            "country": "إيطاليا",
+            "competition": "دوري",
+            "tone": "blue",
+            "logo": null,
+            "teamCount": 20,
+            "description": "مباريات الكالتشيو الإيطالي ونتائج كل جولة بتوقيت بغداد.",
+            "standings": [
+                {
+                    "rank": 1,
+                    "team": {
+                        "id": "ita-nap",
+                        "name": "نابولي",
+                        "shortName": "NAP",
+                        "logo": null
+                    },
+                    "played": 16,
+                    "won": 12,
+                    "drawn": 2,
+                    "lost": 2,
+                    "goalsFor": 28,
+                    "goalsAgainst": 11,
+                    "points": 38
+                },
+                {
+                    "rank": 2,
+                    "team": {
+                        "id": "ita-acm",
+                        "name": "ميلان",
+                        "shortName": "ACM",
+                        "logo": null
+                    },
+                    "played": 16,
+                    "won": 9,
+                    "drawn": 4,
+                    "lost": 3,
+                    "goalsFor": 26,
+                    "goalsAgainst": 16,
+                    "points": 31
+                }
+            ]
+        },
+        {
+            "id": "iraq",
+            "name": "دوري نجوم العراق",
+            "nameEn": "Iraq Stars League",
+            "country": "العراق",
+            "competition": "دوري",
+            "tone": "green",
+            "logo": null,
+            "teamCount": 20,
+            "description": "تغطية خاصة لمباريات دوري نجوم العراق والنتائج والأحداث.",
+            "standings": [
+                {
+                    "rank": 1,
+                    "team": {
+                        "id": "irq-shb",
+                        "name": "الشرطة",
+                        "shortName": "SHB",
+                        "logo": null
+                    },
+                    "played": 12,
+                    "won": 9,
+                    "drawn": 2,
+                    "lost": 1,
+                    "goalsFor": 22,
+                    "goalsAgainst": 8,
+                    "points": 29
+                },
+                {
+                    "rank": 2,
+                    "team": {
+                        "id": "irq-qwa",
+                        "name": "القوة الجوية",
+                        "shortName": "QWA",
+                        "logo": null
+                    },
+                    "played": 12,
+                    "won": 8,
+                    "drawn": 3,
+                    "lost": 1,
+                    "goalsFor": 20,
+                    "goalsAgainst": 9,
+                    "points": 27
+                }
+            ]
+        },
+        {
+            "id": "cup_561",
+            "name": "الدرجة الأولى",
+            "nameEn": "الدرجة الأولى",
+            "country": "",
+            "competition": "بطولة",
+            "tone": "red",
+            "logo": "https://messisporat.com/assets/images/cup-logo/cup-logo.php?id=561",
+            "teamCount": 20,
+            "description": "تغطية مباريات الدرجة الأولى بتوقيت بغداد.",
+            "standings": []
+        },
+        {
+            "id": "cup_321",
+            "name": "المباريات الودية للأندية",
+            "nameEn": "المباريات الودية للأندية",
+            "country": "",
+            "competition": "بطولة",
+            "tone": "green",
+            "logo": "https://messisporat.com/assets/images/cup-logo/cup-logo.php?id=321",
+            "teamCount": 20,
+            "description": "تغطية مباريات المباريات الودية للأندية بتوقيت بغداد.",
+            "standings": []
+        },
+        {
+            "id": "cup_5502",
+            "name": "دوري الدرجة الأولى السعودي",
+            "nameEn": "دوري الدرجة الأولى السعودي",
+            "country": "",
+            "competition": "بطولة",
+            "tone": "red",
+            "logo": "https://messisporat.com/assets/images/cup-logo/cup-logo.php?id=5502",
+            "teamCount": 20,
+            "description": "تغطية مباريات دوري الدرجة الأولى السعودي بتوقيت بغداد.",
+            "standings": []
+        },
+        {
+            "id": "cup_549",
+            "name": "دوري أدنوك للمحترفين",
+            "nameEn": "دوري أدنوك للمحترفين",
+            "country": "",
+            "competition": "بطولة",
+            "tone": "blue",
+            "logo": "https://messisporat.com/assets/images/cup-logo/cup-logo.php?id=549",
+            "teamCount": 20,
+            "description": "تغطية مباريات دوري أدنوك للمحترفين بتوقيت بغداد.",
+            "standings": []
+        },
+        {
+            "id": "cup_554",
+            "name": "الرابطة التونسية المحترفة الأولى",
+            "nameEn": "الرابطة التونسية المحترفة الأولى",
+            "country": "",
+            "competition": "بطولة",
+            "tone": "green",
+            "logo": "https://messisporat.com/assets/images/cup-logo/cup-logo.php?id=554",
+            "teamCount": 20,
+            "description": "تغطية مباريات الرابطة التونسية المحترفة الأولى بتوقيت بغداد.",
+            "standings": []
+        },
+        {
+            "id": "cup_565",
+            "name": "الدوري الأردني",
+            "nameEn": "الدوري الأردني",
+            "country": "",
+            "competition": "بطولة",
+            "tone": "gold",
+            "logo": "https://messisporat.com/assets/images/cup-logo/cup-logo.php?id=565",
+            "teamCount": 20,
+            "description": "تغطية مباريات الدوري الأردني بتوقيت بغداد.",
+            "standings": []
+        },
+        {
+            "id": "cup_564",
+            "name": "الدوري السوري الممتاز",
+            "nameEn": "الدوري السوري الممتاز",
+            "country": "",
+            "competition": "بطولة",
+            "tone": "gold",
+            "logo": "https://messisporat.com/assets/images/cup-logo/cup-logo.php?id=564",
+            "teamCount": 20,
+            "description": "تغطية مباريات الدوري السوري الممتاز بتوقيت بغداد.",
+            "standings": []
+        },
+        {
+            "id": "cup_552",
+            "name": "الدوري المصري",
+            "nameEn": "الدوري المصري",
+            "country": "",
+            "competition": "بطولة",
+            "tone": "gold",
+            "logo": "https://messisporat.com/assets/images/cup-logo/cup-logo.php?id=552",
+            "teamCount": 20,
+            "description": "تغطية مباريات الدوري المصري بتوقيت بغداد.",
+            "standings": []
+        },
+        {
+            "id": "cup_557",
+            "name": "الدوري المغربي",
+            "nameEn": "الدوري المغربي",
+            "country": "",
+            "competition": "بطولة",
+            "tone": "green",
+            "logo": "https://messisporat.com/assets/images/cup-logo/cup-logo.php?id=557",
+            "teamCount": 20,
+            "description": "تغطية مباريات الدوري المغربي بتوقيت بغداد.",
+            "standings": []
+        },
+        {
+            "id": "cup_6164",
+            "name": "كأس السوبر السعودي - النهائي",
+            "nameEn": "كأس السوبر السعودي - النهائي",
+            "country": "",
+            "competition": "بطولة",
+            "tone": "gold",
+            "logo": "https://messisporat.com/assets/images/cup-logo/cup-logo.php?id=6164",
+            "teamCount": 20,
+            "description": "تغطية مباريات كأس السوبر السعودي - النهائي بتوقيت بغداد.",
+            "standings": []
         }
-      }
-    },
-    {
-      "id": "2026-12-24-epl-1",
-      "leagueId": "epl",
-      "kickoff": "2026-12-24T16:30:00Z",
-      "status": "live",
-      "minute": 54,
-      "homeTeam": { "id": "epl-ars", "name": "أرسنال", "shortName": "ARS", "logo": null },
-      "awayTeam": { "id": "epl-mci", "name": "مانشستر سيتي", "shortName": "MCI", "logo": null },
-      "homeScore": 1,
-      "awayScore": 1,
-      "venue": "ملعب الإمارات",
-      "round": "الجولة 17",
-      "channel": "beIN Sports 2 HD",
-      "featured": true,
-      "players": [
-        { "id": "epl-s1", "name": "سيرفر 1 (FHD)", "player_type": "onside", "embed_url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" }
-      ],
-      "events": [
-        { "id": "ee1", "minute": 22, "type": "goal", "teamSide": "away", "player": "إيرلينغ هالاند", "detail": "رأسية متقنة" },
-        { "id": "ee2", "minute": 48, "type": "goal", "teamSide": "home", "player": "بوكايو ساكا", "detail": "تسديدة قوية" }
-      ],
-      "statistics": [
-        { "key": "possession", "label": "الاستحواذ", "home": 45, "away": 55, "unit": "%" },
-        { "key": "shots", "label": "التسديدات", "home": 10, "away": 12, "unit": "" }
-      ]
-    },
-    {
-      "id": "2026-12-24-ucl-1",
-      "leagueId": "ucl",
-      "kickoff": "2026-12-24T20:00:00Z",
-      "status": "scheduled",
-      "minute": null,
-      "homeTeam": { "id": "ucl-bay", "name": "بايرن ميونخ", "shortName": "BAY", "logo": null },
-      "awayTeam": { "id": "ucl-psg", "name": "باريس سان جيرمان", "shortName": "PSG", "logo": null },
-      "homeScore": null,
-      "awayScore": null,
-      "venue": "أليانز أرينا",
-      "round": "دور المجموعات",
-      "channel": "beIN Sports 3 HD",
-      "featured": true,
-      "players": [
-        { "id": "ucl-s1", "name": "سيرفر 1 (FHD)", "player_type": "onside", "embed_url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" }
-      ]
-    },
-    {
-      "id": "2026-12-24-iraq-1",
-      "leagueId": "iraq",
-      "kickoff": "2026-12-24T15:00:00Z",
-      "status": "scheduled",
-      "minute": null,
-      "homeTeam": { "id": "irq-shb", "name": "الشرطة", "shortName": "SHB", "logo": null },
-      "awayTeam": { "id": "irq-qwa", "name": "القوة الجوية", "shortName": "QWA", "logo": null },
-      "homeScore": null,
-      "awayScore": null,
-      "venue": "ملعب الشعب الدولي",
-      "round": "الجولة 13",
-      "channel": "العراقية الرياضية",
-      "featured": false,
-      "players": []
-    },
-    {
-      "id": "2026-12-25-epl-2",
-      "leagueId": "epl",
-      "kickoff": "2026-12-25T16:30:00Z",
-      "status": "scheduled",
-      "minute": null,
-      "homeTeam": { "id": "epl-liv", "name": "ليفربول", "shortName": "LIV", "logo": null },
-      "awayTeam": { "id": "epl-che", "name": "تشيلسي", "shortName": "CHE", "logo": null },
-      "homeScore": null,
-      "awayScore": null,
-      "venue": "ملعب أنفيلد",
-      "round": "الجولة 17",
-      "channel": "beIN Sports 1 HD",
-      "featured": false,
-      "players": []
-    },
-    {
-      "id": "2026-12-23-ucl-2",
-      "leagueId": "ucl",
-      "kickoff": "2026-12-23T20:00:00Z",
-      "status": "finished",
-      "minute": 90,
-      "homeTeam": { "id": "ucl-int", "name": "إنتر ميلان", "shortName": "INT", "logo": null },
-      "awayTeam": { "id": "ucl-bvb", "name": "بوروسيا دورتموند", "shortName": "BVB", "logo": null },
-      "homeScore": 3,
-      "awayScore": 1,
-      "venue": "جوزيبي مياتزا",
-      "round": "الجولة 6",
-      "channel": "beIN Sports 2 HD",
-      "featured": false,
-      "finishedAt": "2026-12-23T21:55:00Z",
-      "players": []
-    },
-    {
-      "id": "2026-12-23-superlig-2",
-      "leagueId": "superlig",
-      "kickoff": "2026-12-23T16:00:00Z",
-      "status": "finished",
-      "minute": 90,
-      "homeTeam": { "id": "tur-gal", "name": "غلطة سراي", "shortName": "GAL", "logo": null },
-      "awayTeam": { "id": "tur-fen", "name": "فنربخشة", "shortName": "FEN", "logo": null },
-      "homeScore": 2,
-      "awayScore": 1,
-      "venue": "رامس بارك",
-      "round": "الجولة 17",
-      "channel": "beIN Sports Turkiye",
-      "featured": false,
-      "finishedAt": "2026-12-23T18:00:00Z",
-      "players": []
-    }
-  ],
-  "news": [
-    {
-      "slug": "guide-weekly-schedule",
-      "title": "كيف تتابع جدول المباريات الأسبوعي بسهولة",
-      "excerpt": "دليل عملي لاستخدام صفحة جدول المباريات والفلاتر حسب اليوم والحالة والبطولة.",
-      "category": "أدلة",
-      "tone": "teal",
-      "image": null,
-      "author": "فريق التحرير",
-      "publishedAt": "2026-12-24T06:00:00Z",
-      "body": [
-        "تتيح صفحة جدول المباريات استعراض كافة المواجهات بتوقيت بغداد (GMT+3) مع أزرار سريعة لليوم والغد والأمس ومنتقي تاريخ مخصص.",
-        "يمكنك التصفية بين المباريات المباشرة والقادمة والمنتهية بضغطة واحدة، كما يمكنك التصفية حسب البطولة من صفحة الدوريات."
-      ]
-    },
-    {
-      "slug": "live-player-servers",
-      "title": "مشغل بث متعدد السيرفرات وجودة متكيفة مع الإنترنت",
-      "excerpt": "شرح مزايا المشغل الاحترافي: اختيار السيرفر، ضبط الدقة، وتقليل التأخير.",
-      "category": "شرح",
-      "tone": "purple",
-      "image": null,
-      "author": "القسم التقني",
-      "publishedAt": "2026-12-24T05:00:00Z",
-      "body": [
-        "يدعم الموقع تشغيل البث المباشر عبر عدة سيرفرات احتياطية لكل مباراة لضمان استمرارية المشاهدة بدون انقطاع.",
-        "في شريط التحكم بالمشغل يمكنك اختيار الجودة المناسبة لسرعة اتصالك أو تفعيل وضع الجودة التلقائية."
-      ]
-    },
-    {
-      "slug": "league-directory-intro",
-      "title": "تعرّف على دليل الدوريات والترتيب التفاعلي",
-      "excerpt": "جولة سريعة في صفحة الدوريات والبحث والوصول إلى جدول ترتيب الفرق.",
-      "category": "أدلة",
-      "tone": "blue",
-      "image": null,
-      "author": "فريق التحرير",
-      "publishedAt": "2026-12-23T11:00:00Z",
-      "body": [
-        "تضم صفحة الدوريات كافة البطولات العربية والأوروبية الكبرى مع إمكانية البحث الفوري بالاسم أو الدولة."
-      ]
-    }
-  ]
+    ],
+    "matches": [
+        {
+            "id": "2026-12-24-laliga-1",
+            "leagueId": "laliga",
+            "kickoff": "2026-12-24T18:00:00Z",
+            "status": "live",
+            "minute": 67,
+            "homeTeam": {
+                "id": "esp-rma",
+                "name": "ريال مدريد",
+                "shortName": "RMA",
+                "logo": null
+            },
+            "awayTeam": {
+                "id": "esp-fcb",
+                "name": "برشلونة",
+                "shortName": "FCB",
+                "logo": null
+            },
+            "homeScore": 2,
+            "awayScore": 1,
+            "venue": "سانتياغو برنابيو",
+            "round": "الجولة 18",
+            "channel": "beIN Sports 1 HD",
+            "featured": true,
+            "players": [
+                {
+                    "id": "srv1",
+                    "name": "سيرفر 1 (FHD)",
+                    "player_type": "onside",
+                    "embed_url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"
+                },
+                {
+                    "id": "srv2",
+                    "name": "سيرفر 2 (Clappr)",
+                    "player_type": "clappr",
+                    "embed_url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"
+                }
+            ],
+            "events": [
+                {
+                    "id": "e1",
+                    "minute": 14,
+                    "type": "goal",
+                    "teamSide": "home",
+                    "player": "فينيسيوس جونيور",
+                    "detail": "تمريرة حاسمة من بيلينغهام"
+                },
+                {
+                    "id": "e2",
+                    "minute": 32,
+                    "type": "yellow",
+                    "teamSide": "away",
+                    "player": "غافي",
+                    "detail": "تدخل قوي"
+                },
+                {
+                    "id": "e3",
+                    "minute": 41,
+                    "type": "goal",
+                    "teamSide": "away",
+                    "player": "روبرت ليفاندوفسكي",
+                    "detail": "تسديدة داخل المنطقة"
+                },
+                {
+                    "id": "e4",
+                    "minute": 58,
+                    "type": "goal",
+                    "teamSide": "home",
+                    "player": "كيليان مبابي",
+                    "detail": "انطلاقة سريعة"
+                }
+            ],
+            "statistics": [
+                {
+                    "key": "possession",
+                    "label": "الاستحواذ",
+                    "home": 48,
+                    "away": 52,
+                    "unit": "%"
+                },
+                {
+                    "key": "shots",
+                    "label": "التسديدات",
+                    "home": 14,
+                    "away": 11,
+                    "unit": ""
+                },
+                {
+                    "key": "shotsOnTarget",
+                    "label": "التسديدات على المرمى",
+                    "home": 7,
+                    "away": 5,
+                    "unit": ""
+                },
+                {
+                    "key": "corners",
+                    "label": "الركنيات",
+                    "home": 6,
+                    "away": 4,
+                    "unit": ""
+                }
+            ],
+            "lineups": {
+                "available": true,
+                "home": {
+                    "formation": "4-3-3",
+                    "starters": [
+                        {
+                            "number": 1,
+                            "name": "تيبو كورتوا",
+                            "position": "حارس"
+                        },
+                        {
+                            "number": 2,
+                            "name": "داني كارفاخال",
+                            "position": "مدافع"
+                        },
+                        {
+                            "number": 3,
+                            "name": "إيدير ميليتاو",
+                            "position": "مدافع"
+                        },
+                        {
+                            "number": 22,
+                            "name": "أنطونيو روديغر",
+                            "position": "مدافع"
+                        },
+                        {
+                            "number": 23,
+                            "name": "فيرلان ميندي",
+                            "position": "مدافع"
+                        },
+                        {
+                            "number": 8,
+                            "name": "فالفيردي",
+                            "position": "وسط"
+                        },
+                        {
+                            "number": 14,
+                            "name": "تشواميني",
+                            "position": "وسط"
+                        },
+                        {
+                            "number": 5,
+                            "name": "جود بيلينغهام",
+                            "position": "وسط"
+                        },
+                        {
+                            "number": 11,
+                            "name": "رودريغو",
+                            "position": "جناح"
+                        },
+                        {
+                            "number": 9,
+                            "name": "كيليان مبابي",
+                            "position": "مهاجم"
+                        },
+                        {
+                            "number": 7,
+                            "name": "فينيسيوس جونيور",
+                            "position": "جناح"
+                        }
+                    ],
+                    "substitutes": [
+                        {
+                            "number": 13,
+                            "name": "أندري لونين",
+                            "position": "حارس"
+                        },
+                        {
+                            "number": 10,
+                            "name": "لوكا مودريتش",
+                            "position": "وسط"
+                        }
+                    ]
+                },
+                "away": {
+                    "formation": "4-3-3",
+                    "starters": [
+                        {
+                            "number": 13,
+                            "name": "إيناكي بينيا",
+                            "position": "حارس"
+                        },
+                        {
+                            "number": 23,
+                            "name": "جول كوندي",
+                            "position": "مدافع"
+                        },
+                        {
+                            "number": 2,
+                            "name": "باو كوبارسي",
+                            "position": "مدافع"
+                        },
+                        {
+                            "number": 5,
+                            "name": "إنيغو مارتينيز",
+                            "position": "مدافع"
+                        },
+                        {
+                            "number": 3,
+                            "name": "أليخاندرو بالدي",
+                            "position": "مدافع"
+                        },
+                        {
+                            "number": 8,
+                            "name": "بيدري",
+                            "position": "وسط"
+                        },
+                        {
+                            "number": 17,
+                            "name": "مارك كاسادو",
+                            "position": "وسط"
+                        },
+                        {
+                            "number": 6,
+                            "name": "غافي",
+                            "position": "وسط"
+                        },
+                        {
+                            "number": 19,
+                            "name": "لامين يامال",
+                            "position": "جناح"
+                        },
+                        {
+                            "number": 9,
+                            "name": "ليفاندوفسكي",
+                            "position": "مهاجم"
+                        },
+                        {
+                            "number": 11,
+                            "name": "رافينيا",
+                            "position": "جناح"
+                        }
+                    ],
+                    "substitutes": [
+                        {
+                            "number": 20,
+                            "name": "داني أولمو",
+                            "position": "وسط"
+                        },
+                        {
+                            "number": 7,
+                            "name": "فيران توريس",
+                            "position": "مهاجم"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "id": "2026-12-24-epl-1",
+            "leagueId": "epl",
+            "kickoff": "2026-12-24T16:30:00Z",
+            "status": "live",
+            "minute": 54,
+            "homeTeam": {
+                "id": "epl-ars",
+                "name": "أرسنال",
+                "shortName": "ARS",
+                "logo": null
+            },
+            "awayTeam": {
+                "id": "epl-mci",
+                "name": "مانشستر سيتي",
+                "shortName": "MCI",
+                "logo": null
+            },
+            "homeScore": 1,
+            "awayScore": 1,
+            "venue": "ملعب الإمارات",
+            "round": "الجولة 17",
+            "channel": "beIN Sports 2 HD",
+            "featured": true,
+            "players": [
+                {
+                    "id": "epl-s1",
+                    "name": "سيرفر 1 (FHD)",
+                    "player_type": "onside",
+                    "embed_url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"
+                }
+            ],
+            "events": [
+                {
+                    "id": "ee1",
+                    "minute": 22,
+                    "type": "goal",
+                    "teamSide": "away",
+                    "player": "إيرلينغ هالاند",
+                    "detail": "رأسية متقنة"
+                },
+                {
+                    "id": "ee2",
+                    "minute": 48,
+                    "type": "goal",
+                    "teamSide": "home",
+                    "player": "بوكايو ساكا",
+                    "detail": "تسديدة قوية"
+                }
+            ],
+            "statistics": [
+                {
+                    "key": "possession",
+                    "label": "الاستحواذ",
+                    "home": 45,
+                    "away": 55,
+                    "unit": "%"
+                },
+                {
+                    "key": "shots",
+                    "label": "التسديدات",
+                    "home": 10,
+                    "away": 12,
+                    "unit": ""
+                }
+            ]
+        },
+        {
+            "id": "2026-12-24-ucl-1",
+            "leagueId": "ucl",
+            "kickoff": "2026-12-24T20:00:00Z",
+            "status": "scheduled",
+            "minute": null,
+            "homeTeam": {
+                "id": "ucl-bay",
+                "name": "بايرن ميونخ",
+                "shortName": "BAY",
+                "logo": null
+            },
+            "awayTeam": {
+                "id": "ucl-psg",
+                "name": "باريس سان جيرمان",
+                "shortName": "PSG",
+                "logo": null
+            },
+            "homeScore": null,
+            "awayScore": null,
+            "venue": "أليانز أرينا",
+            "round": "دور المجموعات",
+            "channel": "beIN Sports 3 HD",
+            "featured": true,
+            "players": [
+                {
+                    "id": "ucl-s1",
+                    "name": "سيرفر 1 (FHD)",
+                    "player_type": "onside",
+                    "embed_url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"
+                }
+            ]
+        },
+        {
+            "id": "2026-12-24-iraq-1",
+            "leagueId": "iraq",
+            "kickoff": "2026-12-24T15:00:00Z",
+            "status": "scheduled",
+            "minute": null,
+            "homeTeam": {
+                "id": "irq-shb",
+                "name": "الشرطة",
+                "shortName": "SHB",
+                "logo": null
+            },
+            "awayTeam": {
+                "id": "irq-qwa",
+                "name": "القوة الجوية",
+                "shortName": "QWA",
+                "logo": null
+            },
+            "homeScore": null,
+            "awayScore": null,
+            "venue": "ملعب الشعب الدولي",
+            "round": "الجولة 13",
+            "channel": "العراقية الرياضية",
+            "featured": false,
+            "players": []
+        },
+        {
+            "id": "2026-12-25-epl-2",
+            "leagueId": "epl",
+            "kickoff": "2026-12-25T16:30:00Z",
+            "status": "scheduled",
+            "minute": null,
+            "homeTeam": {
+                "id": "epl-liv",
+                "name": "ليفربول",
+                "shortName": "LIV",
+                "logo": null
+            },
+            "awayTeam": {
+                "id": "epl-che",
+                "name": "تشيلسي",
+                "shortName": "CHE",
+                "logo": null
+            },
+            "homeScore": null,
+            "awayScore": null,
+            "venue": "ملعب أنفيلد",
+            "round": "الجولة 17",
+            "channel": "beIN Sports 1 HD",
+            "featured": false,
+            "players": []
+        },
+        {
+            "id": "2026-12-23-ucl-2",
+            "leagueId": "ucl",
+            "kickoff": "2026-12-23T20:00:00Z",
+            "status": "finished",
+            "minute": 90,
+            "homeTeam": {
+                "id": "ucl-int",
+                "name": "إنتر ميلان",
+                "shortName": "INT",
+                "logo": null
+            },
+            "awayTeam": {
+                "id": "ucl-bvb",
+                "name": "بوروسيا دورتموند",
+                "shortName": "BVB",
+                "logo": null
+            },
+            "homeScore": 3,
+            "awayScore": 1,
+            "venue": "جوزيبي مياتزا",
+            "round": "الجولة 6",
+            "channel": "beIN Sports 2 HD",
+            "featured": false,
+            "finishedAt": "2026-12-23T21:55:00Z",
+            "players": []
+        },
+        {
+            "id": "2026-12-23-superlig-2",
+            "leagueId": "superlig",
+            "kickoff": "2026-12-23T16:00:00Z",
+            "status": "finished",
+            "minute": 90,
+            "homeTeam": {
+                "id": "tur-gal",
+                "name": "غلطة سراي",
+                "shortName": "GAL",
+                "logo": null
+            },
+            "awayTeam": {
+                "id": "tur-fen",
+                "name": "فنربخشة",
+                "shortName": "FEN",
+                "logo": null
+            },
+            "homeScore": 2,
+            "awayScore": 1,
+            "venue": "رامس بارك",
+            "round": "الجولة 17",
+            "channel": "beIN Sports Turkiye",
+            "featured": false,
+            "finishedAt": "2026-12-23T18:00:00Z",
+            "players": []
+        },
+        {
+            "id": "ms-4891607",
+            "leagueId": "cup_561",
+            "kickoff": "2026-12-23T11:30:00Z",
+            "status": "finished",
+            "minute": null,
+            "homeTeam": {
+                "id": "ms-t-r-939214585",
+                "name": "Mes Shahr-E Babak",
+                "shortName": "Mes",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=54486"
+            },
+            "awayTeam": {
+                "id": "ms-t-l-892518388",
+                "name": "استقلال خوزستان",
+                "shortName": "است",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=13270"
+            },
+            "homeScore": 0,
+            "awayScore": 0,
+            "venue": "",
+            "round": "انتهت",
+            "channel": "",
+            "featured": false,
+            "players": []
+        },
+        {
+            "id": "ms-4891605",
+            "leagueId": "cup_561",
+            "kickoff": "2026-12-23T11:45:00Z",
+            "status": "finished",
+            "minute": null,
+            "homeTeam": {
+                "id": "ms-t-r-2709418835",
+                "name": "ملافان",
+                "shortName": "ملا",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=9346"
+            },
+            "awayTeam": {
+                "id": "ms-t-l-2065471950",
+                "name": "استقلال",
+                "shortName": "است",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=9358"
+            },
+            "homeScore": 1,
+            "awayScore": 3,
+            "venue": "",
+            "round": "انتهت",
+            "channel": "",
+            "featured": false,
+            "players": []
+        },
+        {
+            "id": "ms-4908162",
+            "leagueId": "cup_321",
+            "kickoff": "2026-12-23T12:00:00Z",
+            "status": "postponed",
+            "minute": null,
+            "homeTeam": {
+                "id": "ms-t-r-829783804",
+                "name": "Retrô FC",
+                "shortName": "Ret",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=57479"
+            },
+            "awayTeam": {
+                "id": "ms-t-l-4184801385",
+                "name": "ايه بي سي",
+                "shortName": "ايه",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=1776"
+            },
+            "homeScore": null,
+            "awayScore": null,
+            "venue": "",
+            "round": "تأجلت",
+            "channel": "",
+            "featured": false,
+            "players": []
+        },
+        {
+            "id": "ms-4908546",
+            "leagueId": "cup_5502",
+            "kickoff": "2026-12-23T12:20:00Z",
+            "status": "finished",
+            "minute": null,
+            "homeTeam": {
+                "id": "ms-t-r-2197420671",
+                "name": "النجمة",
+                "shortName": "الن",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=24240"
+            },
+            "awayTeam": {
+                "id": "ms-t-l-547489774",
+                "name": "الصقر",
+                "shortName": "الص",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=55669"
+            },
+            "homeScore": 0,
+            "awayScore": 4,
+            "venue": "",
+            "round": "انتهت",
+            "channel": "",
+            "featured": false,
+            "players": []
+        },
+        {
+            "id": "ms-4908547",
+            "leagueId": "cup_5502",
+            "kickoff": "2026-12-23T12:25:00Z",
+            "status": "finished",
+            "minute": null,
+            "homeTeam": {
+                "id": "ms-t-r-1404192514",
+                "name": "الجبلين",
+                "shortName": "الج",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=28905"
+            },
+            "awayTeam": {
+                "id": "ms-t-l-2234243537",
+                "name": "العدالة",
+                "shortName": "الع",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=30662"
+            },
+            "homeScore": 1,
+            "awayScore": 1,
+            "venue": "",
+            "round": "انتهت",
+            "channel": "",
+            "featured": false,
+            "players": []
+        },
+        {
+            "id": "ms-4866886",
+            "leagueId": "cup_549",
+            "kickoff": "2026-12-23T12:50:00Z",
+            "status": "finished",
+            "minute": null,
+            "homeTeam": {
+                "id": "ms-t-r-327163718",
+                "name": "كلباء",
+                "shortName": "كلب",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=8355"
+            },
+            "awayTeam": {
+                "id": "ms-t-l-1119825821",
+                "name": "بني ياس",
+                "shortName": "بني",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=8345"
+            },
+            "homeScore": 1,
+            "awayScore": 1,
+            "venue": "",
+            "round": "انتهت",
+            "channel": "",
+            "featured": false,
+            "players": []
+        },
+        {
+            "id": "ms-4866887",
+            "leagueId": "cup_549",
+            "kickoff": "2026-12-23T12:50:00Z",
+            "status": "finished",
+            "minute": null,
+            "homeTeam": {
+                "id": "ms-t-r-4047787098",
+                "name": "حتا",
+                "shortName": "حتا",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=11135"
+            },
+            "awayTeam": {
+                "id": "ms-t-l-1523071515",
+                "name": "يونايتد",
+                "shortName": "يون",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=77221"
+            },
+            "homeScore": 1,
+            "awayScore": 0,
+            "venue": "",
+            "round": "انتهت",
+            "channel": "",
+            "featured": false,
+            "players": []
+        },
+        {
+            "id": "ms-4800279",
+            "leagueId": "cup_554",
+            "kickoff": "2026-12-23T13:00:00Z",
+            "status": "finished",
+            "minute": null,
+            "homeTeam": {
+                "id": "ms-t-r-3076191208",
+                "name": "مستقبل المرسى",
+                "shortName": "مست",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=8230"
+            },
+            "awayTeam": {
+                "id": "ms-t-l-354939008",
+                "name": "النادي الأفريقي",
+                "shortName": "الن",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=8239"
+            },
+            "homeScore": 0,
+            "awayScore": 1,
+            "venue": "",
+            "round": "انتهت",
+            "channel": "",
+            "featured": false,
+            "players": []
+        },
+        {
+            "id": "ms-4892083",
+            "leagueId": "cup_565",
+            "kickoff": "2026-12-23T13:00:00Z",
+            "status": "finished",
+            "minute": null,
+            "homeTeam": {
+                "id": "ms-t-r-1108093897",
+                "name": "السلط",
+                "shortName": "الس",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=15387"
+            },
+            "awayTeam": {
+                "id": "ms-t-l-159046731",
+                "name": "دوقرة",
+                "shortName": "دوق",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=76783"
+            },
+            "homeScore": 2,
+            "awayScore": 0,
+            "venue": "",
+            "round": "انتهت",
+            "channel": "",
+            "featured": false,
+            "players": []
+        },
+        {
+            "id": "ms-4923291",
+            "leagueId": "cup_564",
+            "kickoff": "2026-12-23T13:00:00Z",
+            "status": "postponed",
+            "minute": null,
+            "homeTeam": {
+                "id": "ms-t-r-1184340683",
+                "name": "حمص الفداء",
+                "shortName": "حمص",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=8331"
+            },
+            "awayTeam": {
+                "id": "ms-t-l-3889526023",
+                "name": "الكرامة",
+                "shortName": "الك",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=8334"
+            },
+            "homeScore": null,
+            "awayScore": null,
+            "venue": "",
+            "round": "تأجلت",
+            "channel": "",
+            "featured": false,
+            "players": []
+        },
+        {
+            "id": "ms-4923292",
+            "leagueId": "cup_564",
+            "kickoff": "2026-12-23T13:00:00Z",
+            "status": "postponed",
+            "minute": null,
+            "homeTeam": {
+                "id": "ms-t-r-202412650",
+                "name": "الشرطة السوري",
+                "shortName": "الش",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=8333"
+            },
+            "awayTeam": {
+                "id": "ms-t-l-2756721575",
+                "name": "أهلي حلب",
+                "shortName": "أهل",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=6323"
+            },
+            "homeScore": null,
+            "awayScore": null,
+            "venue": "",
+            "round": "تأجلت",
+            "channel": "",
+            "featured": false,
+            "players": []
+        },
+        {
+            "id": "ms-4923294",
+            "leagueId": "cup_564",
+            "kickoff": "2026-12-23T13:00:00Z",
+            "status": "postponed",
+            "minute": null,
+            "homeTeam": {
+                "id": "ms-t-r-3234243074",
+                "name": "الفتوة",
+                "shortName": "الف",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=8336"
+            },
+            "awayTeam": {
+                "id": "ms-t-l-721110541",
+                "name": "الطليعة",
+                "shortName": "الط",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=8343"
+            },
+            "homeScore": null,
+            "awayScore": null,
+            "venue": "",
+            "round": "تأجلت",
+            "channel": "",
+            "featured": false,
+            "players": []
+        },
+        {
+            "id": "ms-4923295",
+            "leagueId": "cup_564",
+            "kickoff": "2026-12-23T13:00:00Z",
+            "status": "postponed",
+            "minute": null,
+            "homeTeam": {
+                "id": "ms-t-r-281379721",
+                "name": "الحرية",
+                "shortName": "الح",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=8771"
+            },
+            "awayTeam": {
+                "id": "ms-t-l-1272128655",
+                "name": "الجيش السوري",
+                "shortName": "الج",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=8332"
+            },
+            "homeScore": null,
+            "awayScore": null,
+            "venue": "",
+            "round": "تأجلت",
+            "channel": "",
+            "featured": false,
+            "players": []
+        },
+        {
+            "id": "ms-4891606",
+            "leagueId": "cup_561",
+            "kickoff": "2026-12-23T13:30:00Z",
+            "status": "finished",
+            "minute": null,
+            "homeTeam": {
+                "id": "ms-t-r-257229694",
+                "name": "شارداري أراك",
+                "shortName": "شار",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=26812"
+            },
+            "awayTeam": {
+                "id": "ms-t-l-1794807873",
+                "name": "تراکتورسازي",
+                "shortName": "ترا",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=9353"
+            },
+            "homeScore": 0,
+            "awayScore": 1,
+            "venue": "",
+            "round": "انتهت",
+            "channel": "",
+            "featured": false,
+            "players": []
+        },
+        {
+            "id": "ms-4922253",
+            "leagueId": "cup_321",
+            "kickoff": "2026-12-23T14:30:00Z",
+            "status": "finished",
+            "minute": null,
+            "homeTeam": {
+                "id": "ms-t-r-594507305",
+                "name": "بويبلا",
+                "shortName": "بوي",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=1252"
+            },
+            "awayTeam": {
+                "id": "ms-t-l-3431395427",
+                "name": "نيكاسا",
+                "shortName": "نيك",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=1263"
+            },
+            "homeScore": 2,
+            "awayScore": 3,
+            "venue": "",
+            "round": "انتهت",
+            "channel": "",
+            "featured": false,
+            "players": []
+        },
+        {
+            "id": "ms-4908548",
+            "leagueId": "cup_5502",
+            "kickoff": "2026-12-23T14:35:00Z",
+            "status": "finished",
+            "minute": null,
+            "homeTeam": {
+                "id": "ms-t-r-1093695929",
+                "name": "هجر",
+                "shortName": "هجر",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=8944"
+            },
+            "awayTeam": {
+                "id": "ms-t-l-1220624865",
+                "name": "ضمك",
+                "shortName": "ضمك",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=24241"
+            },
+            "homeScore": 0,
+            "awayScore": 3,
+            "venue": "",
+            "round": "انتهت",
+            "channel": "",
+            "featured": false,
+            "players": []
+        },
+        {
+            "id": "ms-4804818",
+            "leagueId": "cup_552",
+            "kickoff": "2026-12-23T15:00:00Z",
+            "status": "finished",
+            "minute": null,
+            "homeTeam": {
+                "id": "ms-t-r-4265836299",
+                "name": "المصري",
+                "shortName": "الم",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=8303"
+            },
+            "awayTeam": {
+                "id": "ms-t-l-3636819979",
+                "name": "الجونة",
+                "shortName": "الج",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=8308"
+            },
+            "homeScore": 5,
+            "awayScore": 2,
+            "venue": "",
+            "round": "انتهت",
+            "channel": "",
+            "featured": false,
+            "players": []
+        },
+        {
+            "id": "ms-4866882",
+            "leagueId": "cup_549",
+            "kickoff": "2026-12-23T15:35:00Z",
+            "status": "finished",
+            "minute": null,
+            "homeTeam": {
+                "id": "ms-t-r-968488299",
+                "name": "عجمان",
+                "shortName": "عجم",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=8652"
+            },
+            "awayTeam": {
+                "id": "ms-t-l-1686096238",
+                "name": "الوصل",
+                "shortName": "الو",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=8346"
+            },
+            "homeScore": 2,
+            "awayScore": 2,
+            "venue": "",
+            "round": "انتهت",
+            "channel": "",
+            "featured": false,
+            "players": []
+        },
+        {
+            "id": "ms-4892089",
+            "leagueId": "cup_565",
+            "kickoff": "2026-12-23T16:00:00Z",
+            "status": "finished",
+            "minute": null,
+            "homeTeam": {
+                "id": "ms-t-r-1482494433",
+                "name": "الحسين إربد",
+                "shortName": "الح",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=8285"
+            },
+            "awayTeam": {
+                "id": "ms-t-l-1898471787",
+                "name": "شباب الأردن",
+                "shortName": "شبا",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=8277"
+            },
+            "homeScore": 1,
+            "awayScore": 4,
+            "venue": "",
+            "round": "انتهت",
+            "channel": "",
+            "featured": false,
+            "players": []
+        },
+        {
+            "id": "ms-4922875",
+            "leagueId": "cup_557",
+            "kickoff": "2026-12-23T16:00:00Z",
+            "status": "finished",
+            "minute": null,
+            "homeTeam": {
+                "id": "ms-t-r-4148141251",
+                "name": "نهضة بركان",
+                "shortName": "نهض",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=9974"
+            },
+            "awayTeam": {
+                "id": "ms-t-l-3411512715",
+                "name": "الوداد الرياضي تمارة",
+                "shortName": "الو",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=21192"
+            },
+            "homeScore": 1,
+            "awayScore": 1,
+            "venue": "",
+            "round": "انتهت",
+            "channel": "",
+            "featured": false,
+            "players": []
+        },
+        {
+            "id": "ms-4927320",
+            "leagueId": "cup_6164",
+            "kickoff": "2026-12-23T16:00:00Z",
+            "status": "finished",
+            "minute": null,
+            "homeTeam": {
+                "id": "ms-t-r-337972078",
+                "name": "الأهلي",
+                "shortName": "الأ",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=8946"
+            },
+            "awayTeam": {
+                "id": "ms-t-l-2498200173",
+                "name": "النصر",
+                "shortName": "الن",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=7549"
+            },
+            "homeScore": 1,
+            "awayScore": 3,
+            "venue": "",
+            "round": "انتهت",
+            "channel": "",
+            "featured": false,
+            "players": []
+        },
+        {
+            "id": "ms-4923301",
+            "leagueId": "cup_321",
+            "kickoff": "2026-12-23T17:00:00Z",
+            "status": "finished",
+            "minute": null,
+            "homeTeam": {
+                "id": "ms-t-r-2160280590",
+                "name": "سانتوس لاغونا",
+                "shortName": "سان",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=1254"
+            },
+            "awayTeam": {
+                "id": "ms-t-l-1907677474",
+                "name": "كروس أسول إيدالغو",
+                "shortName": "كرو",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=13416"
+            },
+            "homeScore": 2,
+            "awayScore": 2,
+            "venue": "",
+            "round": "انتهت",
+            "channel": "",
+            "featured": false,
+            "players": []
+        },
+        {
+            "id": "ms-4804819",
+            "leagueId": "cup_552",
+            "kickoff": "2026-12-23T18:00:00Z",
+            "status": "finished",
+            "minute": null,
+            "homeTeam": {
+                "id": "ms-t-r-2111131227",
+                "name": "سموحة",
+                "shortName": "سمو",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=8309"
+            },
+            "awayTeam": {
+                "id": "ms-t-l-3392926405",
+                "name": "بيراميدز",
+                "shortName": "بير",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=22143"
+            },
+            "homeScore": 0,
+            "awayScore": 0,
+            "venue": "",
+            "round": "انتهت",
+            "channel": "",
+            "featured": false,
+            "players": []
+        },
+        {
+            "id": "ms-4804820",
+            "leagueId": "cup_552",
+            "kickoff": "2026-12-23T18:00:00Z",
+            "status": "finished",
+            "minute": null,
+            "homeTeam": {
+                "id": "ms-t-r-1656347095",
+                "name": "الزمالك",
+                "shortName": "الز",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=8201"
+            },
+            "awayTeam": {
+                "id": "ms-t-l-1937748110",
+                "name": "طلائع الجيش",
+                "shortName": "طلا",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=8306"
+            },
+            "homeScore": 1,
+            "awayScore": 0,
+            "venue": "",
+            "round": "انتهت",
+            "channel": "",
+            "featured": false,
+            "players": []
+        },
+        {
+            "id": "ms-4922300",
+            "leagueId": "cup_321",
+            "kickoff": "2026-12-23T18:00:00Z",
+            "status": "finished",
+            "minute": null,
+            "homeTeam": {
+                "id": "ms-t-r-321795109",
+                "name": "سان لويس",
+                "shortName": "سان",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=1260"
+            },
+            "awayTeam": {
+                "id": "ms-t-l-3522779188",
+                "name": "تامبيكو ماديرو",
+                "shortName": "تام",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=30569"
+            },
+            "homeScore": 1,
+            "awayScore": 1,
+            "venue": "",
+            "round": "انتهت",
+            "channel": "",
+            "featured": false,
+            "players": []
+        },
+        {
+            "id": "ms-4922876",
+            "leagueId": "cup_557",
+            "kickoff": "2026-12-23T18:00:00Z",
+            "status": "finished",
+            "minute": null,
+            "homeTeam": {
+                "id": "ms-t-r-1203839387",
+                "name": "المغرب الفاسي",
+                "shortName": "الم",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=8321"
+            },
+            "awayTeam": {
+                "id": "ms-t-l-2914774448",
+                "name": "المغرب التطواني",
+                "shortName": "الم",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=8322"
+            },
+            "homeScore": 1,
+            "awayScore": 0,
+            "venue": "",
+            "round": "انتهت",
+            "channel": "",
+            "featured": false,
+            "players": []
+        },
+        {
+            "id": "ms-4922877",
+            "leagueId": "cup_557",
+            "kickoff": "2026-12-23T20:00:00Z",
+            "status": "finished",
+            "minute": null,
+            "homeTeam": {
+                "id": "ms-t-r-375984099",
+                "name": "الجيش الملكي",
+                "shortName": "الج",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=5455"
+            },
+            "awayTeam": {
+                "id": "ms-t-l-1870742993",
+                "name": "إتحاد أمل تيزنيت",
+                "shortName": "إتح",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=30489"
+            },
+            "homeScore": 2,
+            "awayScore": 0,
+            "venue": "",
+            "round": "انتهت",
+            "channel": "",
+            "featured": false,
+            "players": []
+        },
+        {
+            "id": "ms-4922304",
+            "leagueId": "cup_321",
+            "kickoff": "2026-12-23T21:00:00Z",
+            "status": "finished",
+            "minute": null,
+            "homeTeam": {
+                "id": "ms-t-r-518488594",
+                "name": "كويريتارو",
+                "shortName": "كوي",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=5994"
+            },
+            "awayTeam": {
+                "id": "ms-t-l-257998984",
+                "name": "أتلانتي",
+                "shortName": "أتل",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=2087"
+            },
+            "homeScore": 0,
+            "awayScore": 0,
+            "venue": "",
+            "round": "نتيجة نهائية فقط",
+            "channel": "",
+            "featured": false,
+            "players": []
+        },
+        {
+            "id": "ms-4931506",
+            "leagueId": "cup_321",
+            "kickoff": "2026-12-23T22:00:00Z",
+            "status": "live",
+            "minute": 80,
+            "homeTeam": {
+                "id": "ms-t-r-742325092",
+                "name": "Sao Luiz",
+                "shortName": "Sao",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=9096"
+            },
+            "awayTeam": {
+                "id": "ms-t-l-2101710508",
+                "name": "Ypiranga-RS",
+                "shortName": "Ypi",
+                "logo": "https://messisporat.com/assets/images/team-logo/team-logo.php?id=9100"
+            },
+            "homeScore": 0,
+            "awayScore": 0,
+            "venue": "",
+            "round": "الشوط الثاني",
+            "channel": "",
+            "featured": true,
+            "players": []
+        }
+    ],
+    "news": [
+        {
+            "slug": "guide-weekly-schedule",
+            "title": "كيف تتابع جدول المباريات الأسبوعي بسهولة",
+            "excerpt": "دليل عملي لاستخدام صفحة جدول المباريات والفلاتر حسب اليوم والحالة والبطولة.",
+            "category": "أدلة",
+            "tone": "teal",
+            "image": null,
+            "author": "فريق التحرير",
+            "publishedAt": "2026-12-24T06:00:00Z",
+            "body": [
+                "تتيح صفحة جدول المباريات استعراض كافة المواجهات بتوقيت بغداد (GMT+3) مع أزرار سريعة لليوم والغد والأمس ومنتقي تاريخ مخصص.",
+                "يمكنك التصفية بين المباريات المباشرة والقادمة والمنتهية بضغطة واحدة، كما يمكنك التصفية حسب البطولة من صفحة الدوريات."
+            ]
+        },
+        {
+            "slug": "live-player-servers",
+            "title": "مشغل بث متعدد السيرفرات وجودة متكيفة مع الإنترنت",
+            "excerpt": "شرح مزايا المشغل الاحترافي: اختيار السيرفر، ضبط الدقة، وتقليل التأخير.",
+            "category": "شرح",
+            "tone": "purple",
+            "image": null,
+            "author": "القسم التقني",
+            "publishedAt": "2026-12-24T05:00:00Z",
+            "body": [
+                "يدعم الموقع تشغيل البث المباشر عبر عدة سيرفرات احتياطية لكل مباراة لضمان استمرارية المشاهدة بدون انقطاع.",
+                "في شريط التحكم بالمشغل يمكنك اختيار الجودة المناسبة لسرعة اتصالك أو تفعيل وضع الجودة التلقائية."
+            ]
+        },
+        {
+            "slug": "league-directory-intro",
+            "title": "تعرّف على دليل الدوريات والترتيب التفاعلي",
+            "excerpt": "جولة سريعة في صفحة الدوريات والبحث والوصول إلى جدول ترتيب الفرق.",
+            "category": "أدلة",
+            "tone": "blue",
+            "image": null,
+            "author": "فريق التحرير",
+            "publishedAt": "2026-12-23T11:00:00Z",
+            "body": [
+                "تضم صفحة الدوريات كافة البطولات العربية والأوروبية الكبرى مع إمكانية البحث الفوري بالاسم أو الدولة."
+            ]
+        }
+    ]
 }
