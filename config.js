@@ -14,14 +14,12 @@
     SITE_LOGO: 'assets/logo.jpg',
     TELEGRAM_URL: 'https://t.me/WCEDLIVE',
 
-    // 2) وضع العمل المجاني الكامل بدون VPS (يقرأ من ملف data/site-data.json مباشرة!)
-    // يمكنك إدارة وتعديل المباريات والسيرفرات من صفحة editor.html
-    USE_STATIC_JSON: true,
+    // 2) الربط مع سيرفر Cloudflare Worker المجاني (يسحب المباريات من messisporat تلقائياً + حفظ مباشر للسيرفرات)
+    USE_STATIC_JSON: false,
     STATIC_DATA_URL: 'data/site-data.json',
 
-    // إذا اشتريت VPS لاحقاً، غيّر USE_STATIC_JSON إلى false وضع رابط الـ API هنا:
-    API_BASE_URL: 'https://api.example.com/api.php',
-    API_QUERY_MODE: true,
+    API_BASE_URL: 'https://wced-api.ii9555315.workers.dev',
+    API_QUERY_MODE: false,
 
     USE_MOCK: false,
     MOCK_LATENCY_MS: 120,
