@@ -169,7 +169,7 @@ th{background:var(--card2);color:var(--muted);font-family:"Alexandria",sans-seri
       <div class="grid">
         <label>المستودع (username/repo-name)<input id="ghRepo" type="text" value="hasb991-creator/wced-live" placeholder="hasb991-creator/wced-live"/></label>
         <label>الفرع (Branch)<input id="ghBranch" type="text" value="main"/></label>
-        <label>GitHub Personal Access Token<input id="ghToken" type="password" placeholder="ghp_... أو github_pat_..."/></label>
+        <label>GitHub Personal Access Token (صلاحية repo)<input id="ghToken" type="password" placeholder="ألصق التوكن هنا: ghp_..."/><a href="https://github.com/settings/tokens/new?scopes=repo&description=wced-editor" target="_blank" rel="noopener" style="font-size:12px;color:#2dd4bf;margin-top:4px;display:inline-block">اضغط هنا لإنشاء Token جاهز من GitHub (بصلاحية repo)</a></label>
       </div>
       <button id="btnSaveGh" class="btn btn-sm" style="margin-top:10px" type="button">حفظ إعدادات GitHub بالمتصفح</button>
     </div>
@@ -432,7 +432,7 @@ th{background:var(--card2);color:var(--muted);font-family:"Alexandria",sans-seri
     try {
       const apiUrl = 'https://api.github.com/repos/' + repo + '/contents/data/site-data.json';
       const headers = { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' };
-      const getRes = await fetch(apiUrl + '?ref=' + encodeURIComponent(branch), { headers });
+      const getRes = await fetch(apiUrl + '?ref=' + encodeURIComponent(branch), { headers, cache: 'no-store' });
       let sha = undefined;
       if (getRes.ok) { const j = await getRes.json(); sha = j.sha; }
       const jsonStr = JSON.stringify(DB, null, 2);
