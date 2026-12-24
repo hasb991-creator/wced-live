@@ -27,32 +27,33 @@
     // رابط لوحة الإدارة السريعة (تظهر بالفوتر؛ اتركه فارغاً لإخفائه من الزوار وافتح editor.html مباشرة)
     ADMIN_URL: '',
 
-    // 3) التوقيت والتحديث
+    // 3) التوقيت والتحديث والكاش (مضغوط لتوفير استهلاك الطلبات وتحمل زيارات عالية)
     TIMEZONE: 'Asia/Baghdad',
     TIMEZONE_LABEL: 'بغداد (GMT+3)',
     REQUEST_TIMEOUT_MS: 15000,
     MAX_RETRIES: 2,
-    LIVE_REFRESH_MS: 45000,
+    LIVE_REFRESH_MS: 180000,
+    DISABLE_PRESENCE: true,
     FINISHED_BOARD_MINUTES: 15,
     FINISHED_HERO_MINUTES: 0,
     RESULTS_DAYS: 7,
 
     CACHE_TTL_MS: {
-      bootstrap: 30000,
-      leagues: 300000,
-      league: 120000,
-      matchesToday: 15000,
-      matchesPast: 120000,
-      matchesResults: 60000,
-      matchesFuture: 120000,
-      matchesLive: 10000,
-      match: 15000,
-      events: 15000,
-      lineups: 120000,
-      statistics: 15000,
-      players: 30000,
-      news: 120000,
-      article: 180000
+      bootstrap: 60000,
+      leagues: 600000,
+      league: 300000,
+      matchesToday: 60000,
+      matchesPast: 300000,
+      matchesResults: 180000,
+      matchesFuture: 300000,
+      matchesLive: 45000,
+      match: 60000,
+      events: 60000,
+      lineups: 300000,
+      statistics: 60000,
+      players: 90000,
+      news: 300000,
+      article: 300000
     },
 
     ROUTES: {
