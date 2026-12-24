@@ -794,16 +794,18 @@
     if (rb) rb.addEventListener('click', async () => { rb.disabled = true; rb.classList.add('is-loading'); await load({ silent: true, force: true }); rb.disabled = false; rb.classList.remove('is-loading'); });
     load();
 
-    // Live presence heartbeat
-    function pingNow() {
-      Data.pingPresence(id).then(r => {
-        const c = $('#mpViewersCount');
-        if (c && r && typeof r.viewers === 'number') c.textContent = String(r.viewers);
-      }).catch(() => {});
+    // Live presence heartbeat (skipped when DISABLE_PRESENCE is enabled to save API quota)
+    if (!CFG.DISABLE_PRESENCE) {
+      function pingNow() {
+        Data.pingPresence(id).then(r => {
+          const c = $('#mpViewersCount');
+          if (c && r && typeof r.viewers === 'number') c.textContent = String(r.viewers);
+        }).catch(() => {});
+      }
+      pingNow();
+      setInterval(() => { if (document.visibilityState === 'visible') pingNow(); }, 35000);
+      window.addEventListener('pagehide', () => Data.leavePresence(id));
     }
-    pingNow();
-    setInterval(() => { if (document.visibilityState === 'visible') pingNow(); }, 35000);
-    window.addEventListener('pagehide', () => Data.leavePresence(id));
   };
 
   function matchPicker(state) {
