@@ -475,7 +475,7 @@
     },
     pingPresence: function (mid) {
       try { mid = needId(mid, 'المباراة'); } catch (e) { return reject(e); }
-      if (IS_MOCK || IS_STATIC) return Promise.resolve({ viewers: 1 });
+      if (IS_MOCK || IS_STATIC || CFG.DISABLE_PRESENCE) return Promise.resolve({ viewers: 1 });
       return Api.post('/matches/' + encodeURIComponent(mid) + '/presence', { viewer_id: viewerId() }, { timeoutMs: 5000 }).then(function (r) {
         var n = r && r.data && r.data.viewers;
         return { viewers: (typeof n === 'number' && isFinite(n) && n >= 0) ? Math.floor(n) : 1 };
@@ -483,7 +483,7 @@
     },
     leavePresence: function (mid) {
       try { mid = needId(mid, 'المباراة'); } catch (e) { return; }
-      if (IS_MOCK || IS_STATIC) return;
+      if (IS_MOCK || IS_STATIC || CFG.DISABLE_PRESENCE) return;
       var url = Api.buildUrl('/matches/' + encodeURIComponent(mid) + '/presence/leave');
       var body = JSON.stringify({ viewer_id: viewerId() });
       try {
