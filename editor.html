@@ -8,41 +8,77 @@
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet"/>
 <style>
 :root{
-  --bg:#050e14;--card:#0e1b23;--card2:#09141c;--line:#1e303b;--text:#f3f6f7;--muted:#9fb0b8;
-  --teal:#00a8af;--teal-hi:#19d3da;--live:#ff4d4d;--ok:#3fcf8e;--gold:#f6c85a;--warn:#fb923c;
+  --bg:#050e14;--side:#08131b;--card:#0e1b23;--card2:#09141c;--line:#1d303c;
+  --text:#f3f6f7;--muted:#9fb0b8;--teal:#00a8af;--teal-hi:#19d3da;
+  --live:#ff4d4d;--ok:#3fcf8e;--gold:#f6c85a;--warn:#fb923c;
 }
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse 80% 420px at 50% -80px,#0b323b,transparent 100%),var(--bg);color:var(--text);font-family:"Tajawal",sans-serif;font-size:14.5px;line-height:1.55}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse 80% 420px at 50% -80px,#0a3039,transparent 100%),var(--bg);color:var(--text);font-family:"Tajawal",sans-serif;font-size:14.5px;line-height:1.55}
 h1,h2,h3,button{font-family:"Alexandria",sans-serif}
-.wrap{width:min(1320px,calc(100% - 22px));margin:0 auto;padding:16px 0 70px}
-.topbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:14px 18px;background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:14px;box-shadow:0 10px 30px rgba(0,0,0,.28)}
-.brand{display:flex;align-items:center;gap:12px}
-.brand img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--teal)}
-.brand h1{margin:0;font-size:1.08rem}
-.brand small{color:var(--teal-hi);display:flex;align-items:center;gap:6px;font-size:12px}
-.dot-live{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block;box-shadow:0 0 8px var(--ok)}
+
+/* Login Screen */
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.login-box{width:min(420px,100%);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.login-brand{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.login-brand img{width:48px;height:48px;border-radius:50%;border:2px solid var(--teal);object-fit:cover}
+
+/* Shell Layout with Right Sidebar */
+.shell{display:flex;min-height:100vh}
+.sidebar{
+  width:265px;flex:0 0 265px;background:var(--side);border-left:1px solid var(--line);
+  display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto;z-index:50;transition:transform .22s ease;
+}
+.side-head{padding:16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.side-head img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--teal)}
+.side-head strong{display:block;font-size:.98rem;font-family:"Alexandria",sans-serif}
+.side-head small{display:flex;align-items:center;gap:5px;color:var(--teal-hi);font-size:11.5px}
+.dot-live{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok);display:inline-block}
+.side-nav{padding:12px 10px;flex:1}
+.side-grp{font-size:11px;font-weight:700;color:var(--muted);padding:10px 10px 5px;letter-spacing:.3px}
+.nav-item{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:10px 12px;border-radius:11px;border:0;background:transparent;color:var(--muted);
+  font-size:13px;font-weight:700;cursor:pointer;text-align:right;margin-bottom:3px;transition:.15s;
+}
+.nav-item:hover{background:#ffffff08;color:var(--text)}
+.nav-item.active{background:linear-gradient(100deg,#15ccd3,#00929a);color:#03151b}
+.nav-pill{padding:1px 7px;border-radius:99px;font-size:11px;background:#ffffff14;color:inherit}
+.nav-item.active .nav-pill{background:#03151b26;color:#03151b}
+.side-foot{padding:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{
+  position:sticky;top:0;z-index:30;background:#08141ce6;backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+.top-left{display:flex;align-items:center;gap:10px}
+.menu-btn{display:none;background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:7px 11px;font-size:16px;cursor:pointer}
+.top-title{margin:0;font-size:1.05rem}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
+.content{padding:18px;width:min(1200px,100%);margin:0 auto}
+
+/* Backdrop for mobile sidebar */
+.backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:45}
+.backdrop.show{display:block}
+
+/* UI Elements */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--text);font-size:12.5px;font-weight:700;cursor:pointer;text-decoration:none;transition:.15s}
-.btn:hover{border-color:var(--teal);transform:translateY(-1px)}
+.btn:hover{border-color:var(--teal)}
 .btn-primary{background:linear-gradient(100deg,#15ccd3,#00929a);color:#03151b;border-color:transparent}
 .btn-danger{background:#ff4d4d1f;border-color:#ff4d4d55;color:#ff9b9b}
 .btn-warn{background:#fb923c22;border-color:#fb923c66;color:#fdba74}
 .btn-gold{background:#f6c85a22;border-color:#f6c85a66;color:#fde08d}
 .btn-sm{padding:6px 10px;font-size:12px;border-radius:8px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px;display:flex;flex-direction:column;gap:2px}
 .kpi span{font-size:12px;color:var(--muted)}
-.kpi strong{font-size:1.35rem;font-family:"Alexandria",sans-serif;color:var(--text)}
+.kpi strong{font-size:1.4rem;font-family:"Alexandria",sans-serif}
 .kpi.live strong{color:#ff7272}
 .kpi.teal strong{color:var(--teal-hi)}
 .kpi.gold strong{color:var(--gold)}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;padding:6px;background:var(--card2);border:1px solid var(--line);border-radius:14px}
-.tabs button{background:transparent;border:0;color:var(--muted);padding:9px 14px;border-radius:10px;cursor:pointer;font-size:12.8px;font-weight:700;transition:.15s}
-.tabs button:hover{color:var(--text)}
-.tabs button.active{background:linear-gradient(100deg,#15ccd3,#00929a);color:#03151b}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
 .card h2{margin:0 0 12px;font-size:1rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:10px}
 label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted)}
 input,select,textarea{background:#08131a;border:1px solid var(--line);border-radius:10px;padding:8px 11px;color:var(--text);font:inherit;width:100%}
 input[type="checkbox"]{width:18px;height:18px;accent-color:var(--teal);cursor:pointer;margin:0}
@@ -54,13 +90,14 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal)}
 .chip{padding:6px 11px;border-radius:99px;border:1px solid var(--line);background:var(--card2);color:var(--muted);font-size:12px;font-weight:700;cursor:pointer}
 .chip.active{background:var(--teal);color:#03151b;border-color:transparent}
 .bulk-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:10px 12px;background:var(--card2);border:1px solid var(--line);border-radius:12px;margin-bottom:12px}
-.bulk-actions{display:none;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 12px;background:#0e2e36;border:1px solid var(--teal);border-radius:12px;margin-bottom:12px;position:sticky;top:8px;z-index:20;box-shadow:0 8px 25px rgba(0,0,0,.45)}
+.bulk-actions{display:none;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 12px;background:#0e2e36;border:1px solid var(--teal);border-radius:12px;margin-bottom:12px;position:sticky;top:60px;z-index:20;box-shadow:0 8px 25px rgba(0,0,0,.45)}
 .bulk-actions.show{display:flex}
 .tbl-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:13px}
 th,td{padding:9px 7px;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle}
 th{background:var(--card2);color:var(--muted);font-family:"Alexandria",sans-serif;font-size:11.5px;white-space:nowrap}
 tr.selected{background:#00a8af14}
+tr.is-hidden{opacity:.65;background:#fb923c0a}
 .row-inline{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .row-inline input[type="number"]{width:52px;padding:5px}
 .row-inline select{width:102px;padding:5px}
@@ -68,259 +105,361 @@ tr.selected{background:#00a8af14}
 .badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700;background:#19d3da1f;color:var(--teal-hi)}
 .badge.ms{background:#f6c85a1f;color:var(--gold)}
 .badge.live{background:#ff4d4d26;color:#ff8989}
+.badge.hid{background:#fb923c26;color:#fdba74}
 .team-pair{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .team-ico{width:20px;height:20px;border-radius:50%;object-fit:contain;background:#fff1}
 .star-btn{background:none;border:0;cursor:pointer;font-size:16px;padding:2px 4px;line-height:1}
-.login-box{max-width:420px;margin:60px auto}
-@media(max-width:720px){
-  .wrap{width:calc(100% - 14px)}
-  .card{padding:12px}
-  .btn{padding:7px 11px;font-size:12px}
+
+@media(max-width:920px){
+  .menu-btn{display:inline-flex}
+  .sidebar{position:fixed;right:0;top:0;bottom:0;transform:translateX(100%)}
+  .sidebar.open{transform:translateX(0)}
+  .content{padding:12px}
 }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="topbar">
-    <div class="brand">
+
+<!-- LOGIN VIEW -->
+<div id="loginPanel" class="login-wrap">
+  <section class="login-box">
+    <div class="login-brand">
       <img src="assets/logo.jpg" alt=""/>
       <div>
-        <h1>لوحة الإدارة الاحترافية — ويكد لايف</h1>
-        <small><span class="dot-live"></span> مربوط مباشرةً • مزامنة تلقائية من messisporat</small>
+        <strong style="font-size:1.1rem;font-family:'Alexandria',sans-serif">ويكد لايف — الإدارة</strong>
+        <div style="font-size:12px;color:var(--teal-hi)">دخول آمن ومباشر بدون أي توكنات</div>
       </div>
     </div>
-    <div class="actions" id="topActions" style="display:none">
-      <a class="btn" href="index.html" target="_blank">معاينة الموقع</a>
-      <button id="btnSync" class="btn btn-primary" type="button">تحديث مباريات messisporat الآن</button>
-      <button id="btnLogout" class="btn btn-danger" type="button">خروج</button>
-    </div>
-  </header>
-
-  <div id="statusMsg" class="msg"></div>
-
-  <!-- LOGIN -->
-  <section id="loginPanel" class="card login-box">
-    <h2>دخول لوحة الإدارة</h2>
-    <p style="color:var(--muted);font-size:13.5px;margin-top:0">أدخل كلمة السر للإدارة الكاملة والمباشرة (تُحفظ تلقائياً بجهازك).</p>
+    <div id="loginErr" class="msg"></div>
     <label>كلمة السر
       <input id="loginPass" type="password" placeholder="أدخل كلمة السر"/>
     </label>
-    <button id="btnLogin" class="btn btn-primary" style="width:100%;margin-top:12px" type="button">دخول</button>
+    <button id="btnLogin" class="btn btn-primary" style="width:100%;margin-top:12px" type="button">دخول للوحة التحكم</button>
   </section>
+</div>
 
-  <!-- MAIN ADMIN APP -->
-  <div id="adminApp" style="display:none">
-    <!-- KPIs -->
-    <div class="kpis" id="kpiStrip">
-      <div class="kpi"><span>إجمالي المباريات</span><strong id="kTotal">0</strong></div>
-      <div class="kpi live"><span>مباشر الآن</span><strong id="kLive">0</strong></div>
-      <div class="kpi teal"><span>تحتوي سيرفرات بث</span><strong id="kWithSrv">0</strong></div>
-      <div class="kpi gold"><span>بدون سيرفرات</span><strong id="kNoSrv">0</strong></div>
-      <div class="kpi"><span>البطولات / الأخبار</span><strong id="kLgNews">0 / 0</strong></div>
-      <div class="kpi"><span>آخر سحب تلقائي</span><strong id="kSyncTime" style="font-size:1rem;padding-top:4px">—</strong></div>
+<!-- ADMIN SHELL -->
+<div id="adminApp" class="shell" style="display:none">
+  <div id="sideBackdrop" class="backdrop"></div>
+
+  <!-- RIGHT SIDEBAR -->
+  <aside id="sidebar" class="sidebar">
+    <div class="side-head">
+      <img src="assets/logo.jpg" alt=""/>
+      <div>
+        <strong>ويكد لايف</strong>
+        <small><span class="dot-live"></span> متصل مباشر</small>
+      </div>
     </div>
 
-    <!-- TABS -->
-    <nav class="tabs" id="navTabs">
-      <button type="button" class="active" data-tab="matches">⚽ المباريات والسيرفرات</button>
-      <button type="button" data-tab="addmatch">➕ إضافة مباراة</button>
-      <button type="button" data-tab="leagues">🏆 الدوريات</button>
-      <button type="button" data-tab="news">📰 الأخبار</button>
-      <button type="button" data-tab="reviews">💬 تعليقات الزوار</button>
-      <button type="button" data-tab="settings">⚙️ إعدادات الموقع والحماية</button>
+    <nav class="side-nav" id="sideNav">
+      <div class="side-grp">لوحة المتابعة</div>
+      <button type="button" class="nav-item active" data-sec="overview">
+        <span>📊 نظرة عامة</span>
+      </button>
+
+      <div class="side-grp">إدارة البث والمحتوى</div>
+      <button type="button" class="nav-item" data-sec="matches">
+        <span>⚽ المباريات والسيرفرات</span>
+        <span class="nav-pill" id="navMatchesCnt">0</span>
+      </button>
+      <button type="button" class="nav-item" data-sec="hidden">
+        <span>🙈 المباريات المخفية</span>
+        <span class="nav-pill" id="navHiddenCnt">0</span>
+      </button>
+      <button type="button" class="nav-item" data-sec="addmatch">
+        <span>➕ إضافة مباراة جديدة</span>
+      </button>
+      <button type="button" class="nav-item" data-sec="leagues">
+        <span>🏆 الدوريات والترتيب</span>
+        <span class="nav-pill" id="navLeaguesCnt">0</span>
+      </button>
+      <button type="button" class="nav-item" data-sec="news">
+        <span>📰 الأخبار والمقالات</span>
+        <span class="nav-pill" id="navNewsCnt">0</span>
+      </button>
+
+      <div class="side-grp">التفاعل والنظام</div>
+      <button type="button" class="nav-item" data-sec="reviews">
+        <span>💬 تعليقات الزوار</span>
+        <span class="nav-pill" id="navReviewsCnt">0</span>
+      </button>
+      <button type="button" class="nav-item" data-sec="settings">
+        <span>⚙️ إعدادات الموقع</span>
+      </button>
+      <button type="button" class="nav-item" data-sec="security">
+        <span>🔒 الحماية وكلمة السر</span>
+      </button>
     </nav>
 
-    <!-- TAB 1: MATCHES & SERVERS -->
-    <section id="tab-matches">
-      <!-- SERVER MANAGER CARD (pops right here when "+ سيرفرات" clicked) -->
-      <div id="srvModal" class="card" style="display:none;border-color:var(--teal)">
-        <h2>
-          <span>📡 سيرفرات البث لمباراة: <strong id="srvMatchTitle" style="color:var(--teal-hi)"></strong></span>
-          <button class="btn btn-sm" type="button" onclick="document.getElementById('srvModal').style.display='none'">إغلاق</button>
-        </h2>
-        <div id="srvList" style="margin-bottom:12px"></div>
-        <div class="srv-box" style="border-color:var(--teal)">
-          <div class="row-inline" style="justify-content:space-between;margin-bottom:8px">
-            <strong style="font-size:13.5px;color:var(--teal-hi)">إضافة سيرفر واحد أو أكثر مباشرة:</strong>
-            <div class="row-inline">
+    <div class="side-foot">
+      <a class="btn btn-sm" href="index.html" target="_blank">🌐 معاينة الموقع</a>
+      <button id="btnSyncSide" class="btn btn-primary btn-sm" type="button">🔄 سحب messisporat الآن</button>
+      <button id="btnLogout" class="btn btn-danger btn-sm" type="button">🚪 تسجيل خروج</button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT AREA -->
+  <div class="main">
+    <header class="topbar">
+      <div class="top-left">
+        <button id="btnMenuToggle" class="menu-btn" type="button" aria-label="القائمة">☰</button>
+        <h1 id="pageTitle" class="top-title">📊 نظرة عامة</h1>
+      </div>
+      <div class="actions">
+        <button id="btnSyncTop" class="btn btn-primary btn-sm" type="button">🔄 تحديث المباريات</button>
+        <a class="btn btn-sm" href="index.html" target="_blank">معاينة الموقع</a>
+      </div>
+    </header>
+
+    <div class="content">
+      <div id="statusMsg" class="msg"></div>
+
+      <!-- SECTION: OVERVIEW -->
+      <section id="sec-overview">
+        <div class="kpis">
+          <div class="kpi"><span>إجمالي المباريات</span><strong id="kTotal">0</strong></div>
+          <div class="kpi live"><span>مباشر الآن 🔴</span><strong id="kLive">0</strong></div>
+          <div class="kpi teal"><span>تحتوي سيرفرات بث</span><strong id="kWithSrv">0</strong></div>
+          <div class="kpi gold"><span>بدون سيرفرات</span><strong id="kNoSrv">0</strong></div>
+          <div class="kpi"><span>المباريات المخفية 🙈</span><strong id="kHidden">0</strong></div>
+          <div class="kpi"><span>الدوريات (messisporat)</span><strong id="kLeagues">0</strong></div>
+          <div class="kpi"><span>الأخبار / التعليقات</span><strong id="kNewsRev">0 / 0</strong></div>
+          <div class="kpi"><span>آخر سحب تلقائي</span><strong id="kSyncTime" style="font-size:.95rem;padding-top:4px">—</strong></div>
+        </div>
+
+        <div class="card">
+          <h2>اختصارات سريعة</h2>
+          <div class="row-inline">
+            <button class="btn btn-primary" type="button" onclick="window.__goSec('matches','no_srv')">📡 إضافة سيرفرات للمباريات</button>
+            <button class="btn" type="button" onclick="window.__goSec('addmatch')">➕ إضافة مباراة يدوية</button>
+            <button class="btn" type="button" onclick="window.__goSec('leagues')">🏆 ترتيب الدوريات والنقاط</button>
+            <button class="btn btn-warn" type="button" onclick="window.__goSec('hidden')">🙈 عرض المباريات المخفية</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>أقرب مباريات تحتاج سيرفرات بث</h2>
+          <div id="overviewNeedsSrv"></div>
+        </div>
+      </section>
+
+      <!-- SECTION: MATCHES & HIDDEN -->
+      <section id="sec-matches" style="display:none">
+        <!-- SERVER MANAGER CARD -->
+        <div id="srvModal" class="card" style="display:none;border-color:var(--teal)">
+          <h2>
+            <span>📡 سيرفرات البث لمباراة: <strong id="srvMatchTitle" style="color:var(--teal-hi)"></strong></span>
+            <button class="btn btn-sm" type="button" onclick="document.getElementById('srvModal').style.display='none'">إغلاق</button>
+          </h2>
+          <div id="srvList" style="margin-bottom:12px"></div>
+          <div class="srv-box" style="border-color:var(--teal)">
+            <div class="row-inline" style="justify-content:space-between;margin-bottom:8px">
+              <strong style="font-size:13.5px;color:var(--teal-hi)">إضافة سيرفر واحد أو أكثر مباشرة:</strong>
               <button id="btnMoreSrvModal" class="btn btn-sm" type="button">+ إضافة خانة سيرفر آخر</button>
             </div>
+            <div id="modalNewSrvs"></div>
+            <button id="btnSaveSrv" class="btn btn-primary" style="margin-top:10px;width:100%" type="button">حفظ وإضافة السيرفرات للموقع مباشرة</button>
           </div>
-          <div id="modalNewSrvs"></div>
-          <button id="btnSaveSrv" class="btn btn-primary" style="margin-top:10px;width:100%" type="button">حفظ وإضافة السيرفرات للموقع مباشرة</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>
-          <span>إدارة المباريات (<span id="mCount">0</span>)</span>
-          <div class="row-inline">
-            <button id="btnRestoreDeleted" class="btn btn-warn btn-sm" type="button" style="display:none">استعادة المحذوفات التلقائية (<span id="delCnt">0</span>)</button>
-            <input id="mSearch" type="search" placeholder="بحث باسم الفريق أو البطولة..." style="max-width:230px;padding:6px 10px;font-size:13px"/>
-          </div>
-        </h2>
-
-        <!-- FILTER CHIPS -->
-        <div class="filters" id="mFilters">
-          <button type="button" class="chip active" data-f="all">الكل</button>
-          <button type="button" class="chip" data-f="live">مباشر 🔴</button>
-          <button type="button" class="chip" data-f="today">اليوم (بغداد)</button>
-          <button type="button" class="chip" data-f="yesterday">الأمس</button>
-          <button type="button" class="chip" data-f="has_srv">بها سيرفرات</button>
-          <button type="button" class="chip" data-f="no_srv">بدون سيرفرات</button>
-          <button type="button" class="chip" data-f="featured">المميزة ★</button>
-          <button type="button" class="chip" data-f="scheduled">القادمة</button>
-          <button type="button" class="chip" data-f="finished">المنتهية</button>
         </div>
 
-        <!-- SELECT ALL / QUICK SELECT BAR -->
-        <div class="bulk-bar">
-          <div class="row-inline">
+        <div class="card">
+          <h2>
+            <span>إدارة المباريات (<span id="mCount">0</span>)</span>
+            <div class="row-inline">
+              <button id="btnRestoreDeleted" class="btn btn-warn btn-sm" type="button" style="display:none">استعادة المحذوفات التلقائية (<span id="delCnt">0</span>)</button>
+              <input id="mSearch" type="search" placeholder="بحث باسم الفريق أو البطولة..." style="max-width:230px;padding:6px 10px;font-size:13px"/>
+            </div>
+          </h2>
+
+          <div class="filters" id="mFilters">
+            <button type="button" class="chip active" data-f="all">الكل</button>
+            <button type="button" class="chip" data-f="visible">الظاهرة فقط</button>
+            <button type="button" class="chip" data-f="hidden">المخفية 🙈</button>
+            <button type="button" class="chip" data-f="live">مباشر 🔴</button>
+            <button type="button" class="chip" data-f="today">اليوم (بغداد)</button>
+            <button type="button" class="chip" data-f="yesterday">الأمس</button>
+            <button type="button" class="chip" data-f="has_srv">بها سيرفرات</button>
+            <button type="button" class="chip" data-f="no_srv">بدون سيرفرات</button>
+            <button type="button" class="chip" data-f="featured">المميزة ★</button>
+            <button type="button" class="chip" data-f="finished">المنتهية</button>
+          </div>
+
+          <div class="bulk-bar">
             <label style="flex-direction:row;align-items:center;gap:8px;color:var(--text);font-weight:700;cursor:pointer">
               <input id="chkSelectAll" type="checkbox"/> تحديد الكل (الظاهر حالياً)
             </label>
+            <div class="row-inline">
+              <button id="btnSelFinished" class="btn btn-sm" type="button">تحديد المنتهية</button>
+              <button id="btnSelNoSrv" class="btn btn-sm" type="button">تحديد بدون سيرفرات</button>
+              <button id="btnSelHidden" class="btn btn-sm" type="button">تحديد المخفية</button>
+              <button id="btnSelClear" class="btn btn-sm" type="button">إلغاء التحديد</button>
+            </div>
           </div>
-          <div class="row-inline">
-            <button id="btnSelFinished" class="btn btn-sm" type="button">تحديد المنتهية</button>
-            <button id="btnSelNoSrv" class="btn btn-sm" type="button">تحديد بدون سيرفرات</button>
-            <button id="btnSelClear" class="btn btn-sm" type="button">إلغاء التحديد</button>
+
+          <div id="bulkActionBar" class="bulk-actions">
+            <strong style="color:var(--teal-hi)">تم تحديد <span id="selCount">0</span>:</strong>
+            <button id="btnBulkHide" class="btn btn-warn btn-sm" type="button">🙈 إخفاء المحدد</button>
+            <button id="btnBulkShow" class="btn btn-primary btn-sm" type="button">👁️ إظهار المحدد</button>
+            <button id="btnBulkDelete" class="btn btn-danger btn-sm" type="button">🗑️ حذف المحدد</button>
+            <button id="btnBulkLive" class="btn btn-sm" type="button">🔴 مباشر</button>
+            <button id="btnBulkSched" class="btn btn-sm" type="button">⏳ لم تبدأ</button>
+            <button id="btnBulkFin" class="btn btn-sm" type="button">✅ انتهت</button>
+            <button id="btnBulkFeatOn" class="btn btn-gold btn-sm" type="button">★ مميزة</button>
+            <button id="btnBulkFeatOff" class="btn btn-sm" type="button">☆ إلغاء المميزة</button>
+          </div>
+
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:32px"></th>
+                  <th>المباراة</th>
+                  <th>البطولة</th>
+                  <th>الموعد (بغداد)</th>
+                  <th>السيرفرات</th>
+                  <th>إخفاء / إظهار</th>
+                  <th>الحالة والنتيجة</th>
+                  <th>حذف</th>
+                </tr>
+              </thead>
+              <tbody id="matchesBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: ADD MANUAL MATCH -->
+      <section id="sec-addmatch" style="display:none">
+        <div class="card">
+          <h2>إضافة مباراة يدوية جديدة</h2>
+          <div class="grid">
+            <label>البطولة<select id="mLeague"></select></label>
+            <label>الفريق الأول (المستضيف)<input id="mHome" type="text" placeholder="مثال: ريال مدريد"/></label>
+            <label>شعار الفريق الأول (رابط اختياري)<input id="mHomeLogo" type="url" placeholder="https://..."/></label>
+            <label>الفريق الثاني (الضيف)<input id="mAway" type="text" placeholder="مثال: برشلونة"/></label>
+            <label>شعار الفريق الثاني (رابط اختياري)<input id="mAwayLogo" type="url" placeholder="https://..."/></label>
+            <label>التاريخ<input id="mDate" type="date"/></label>
+            <label>الوقت (بغداد)<input id="mTime" type="time" value="21:00"/></label>
+            <label>الحالة
+              <select id="mStatus">
+                <option value="scheduled">لم تبدأ</option>
+                <option value="live">مباشر</option>
+                <option value="halftime">استراحة</option>
+                <option value="finished">انتهت</option>
+              </select>
+            </label>
+            <label>القناة الناقلة<input id="mChannel" type="text" placeholder="beIN Sports 1 HD"/></label>
+            <label>الملعب<input id="mVenue" type="text" placeholder="سانتياغو برنابيو"/></label>
+            <label>الجولة<input id="mRound" type="text" placeholder="الجولة 18"/></label>
+            <label style="flex-direction:row;align-items:center;gap:8px;padding-top:20px;color:var(--text)">
+              <input id="mFeatured" type="checkbox"/> عرض بالسلايدر المميز ★
+            </label>
+          </div>
+          <div class="srv-box" style="margin-top:12px">
+            <div class="row-inline" style="justify-content:space-between;margin-bottom:8px">
+              <strong style="font-size:13px">سيرفرات البث لهذه المباراة (تقدر تضيف أكثر من سيرفر):</strong>
+              <button id="btnMoreSrvNew" class="btn btn-sm" type="button">+ إضافة سيرفر آخر</button>
+            </div>
+            <div id="newMatchSrvs"></div>
+          </div>
+          <button id="btnAddMatch" class="btn btn-primary" style="margin-top:12px;width:100%" type="button">+ إضافة المباراة وحفظها مباشرة</button>
+        </div>
+      </section>
+
+      <!-- SECTION: LEAGUES & STANDINGS -->
+      <section id="sec-leagues" style="display:none">
+        <!-- STANDINGS MODAL -->
+        <div id="standingsCard" class="card" style="display:none;border-color:var(--teal)">
+          <h2>
+            <span>📊 جدول ترتيب الفرق: <strong id="stLeagueTitle" style="color:var(--teal-hi)"></strong></span>
+            <button class="btn btn-sm" type="button" onclick="document.getElementById('standingsCard').style.display='none'">إغلاق</button>
+          </h2>
+          <p style="color:var(--muted);font-size:12.5px;margin-top:0">ملاحظة: رابط <code>messisporat.com/matches/npm/?lang=27</code> يجلب أسماء الدوريات وشعاراتها وترتيب ظهورها، وتقدر هنا تضيف أو تعدل جدول ترتيب النقاط للفرق يدوياً.</p>
+          <div id="standingsRows"></div>
+          <div class="row-inline" style="margin-top:10px">
+            <button id="btnAddStandingRow" class="btn btn-sm" type="button">+ إضافة فريق للجدول</button>
+            <button id="btnSaveStandings" class="btn btn-primary btn-sm" type="button">حفظ جدول الترتيب مباشرة</button>
           </div>
         </div>
 
-        <!-- STICKY BULK ACTION BAR -->
-        <div id="bulkActionBar" class="bulk-actions">
-          <strong style="color:var(--teal-hi)">تم تحديد <span id="selCount">0</span> مباراة:</strong>
-          <button id="btnBulkDelete" class="btn btn-danger btn-sm" type="button">🗑️ حذف المحدد</button>
-          <button id="btnBulkLive" class="btn btn-sm" type="button">🔴 تحويل لمباشر</button>
-          <button id="btnBulkSched" class="btn btn-sm" type="button">⏳ لم تبدأ</button>
-          <button id="btnBulkFin" class="btn btn-sm" type="button">✅ انتهت</button>
-          <button id="btnBulkFeatOn" class="btn btn-gold btn-sm" type="button">★ إضافة للمميز</button>
-          <button id="btnBulkFeatOff" class="btn btn-sm" type="button">☆ إزالة من المميز</button>
+        <div class="card">
+          <h2>إضافة دوري / بطولة جديدة</h2>
+          <div class="grid">
+            <label>المعرّف الإنجليزي (بدون مسافات)<input id="lId" type="text" placeholder="saudi"/></label>
+            <label>الاسم بالعربية<input id="lName" type="text" placeholder="دوري روشن السعودي"/></label>
+            <label>الدولة<input id="lCountry" type="text" placeholder="السعودية"/></label>
+            <label>رابط الشعار (اختياري)<input id="lLogo" type="url" placeholder="https://..."/></label>
+            <label>اللون<select id="lTone"><option value="teal">تركوازي</option><option value="purple">بنفسجي</option><option value="red">أحمر</option><option value="gold">ذهبي</option><option value="blue">أزرق</option><option value="green">أخضر</option></select></label>
+          </div>
+          <button id="btnAddLeague" class="btn btn-primary btn-sm" style="margin-top:10px" type="button">+ إضافة البطولة</button>
         </div>
 
-        <div class="tbl-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th style="width:32px"></th>
-                <th>المباراة</th>
-                <th>البطولة</th>
-                <th>الموعد (بغداد)</th>
-                <th>السيرفرات</th>
-                <th>الحالة والنتيجة</th>
-                <th>حذف</th>
-              </tr>
-            </thead>
-            <tbody id="matchesBody"></tbody>
-          </table>
+        <div class="card">
+          <h2>الدوريات (مرتبة تلقائياً من messisporat مع إمكانية تعديل الترتيب والإخفاء) (<span id="lCount">0</span>)</h2>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>الترتيب</th><th>الشعار والبطولة</th><th>المصدر</th><th>جدول النقاط</th><th>إخفاء / إظهار</th><th>حذف</th></tr></thead>
+              <tbody id="leaguesBody"></tbody>
+            </table>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- TAB 2: ADD MANUAL MATCH -->
-    <section id="tab-addmatch" style="display:none">
-      <div class="card">
-        <h2>إضافة مباراة يدوية جديدة</h2>
-        <div class="grid">
-          <label>البطولة<select id="mLeague"></select></label>
-          <label>الفريق الأول (المستضيف)<input id="mHome" type="text" placeholder="مثال: ريال مدريد"/></label>
-          <label>شعار الفريق الأول (رابط اختياري)<input id="mHomeLogo" type="url" placeholder="https://..."/></label>
-          <label>الفريق الثاني (الضيف)<input id="mAway" type="text" placeholder="مثال: برشلونة"/></label>
-          <label>شعار الفريق الثاني (رابط اختياري)<input id="mAwayLogo" type="url" placeholder="https://..."/></label>
-          <label>التاريخ<input id="mDate" type="date"/></label>
-          <label>الوقت (بغداد)<input id="mTime" type="time" value="21:00"/></label>
-          <label>الحالة
-            <select id="mStatus">
-              <option value="scheduled">لم تبدأ</option>
-              <option value="live">مباشر</option>
-              <option value="halftime">استراحة</option>
-              <option value="finished">انتهت</option>
-            </select>
+      <!-- SECTION: NEWS -->
+      <section id="sec-news" style="display:none">
+        <div class="card">
+          <h2>نشر خبر جديد</h2>
+          <div class="grid">
+            <label>عنوان الخبر<input id="nTitle" type="text"/></label>
+            <label>التصنيف<input id="nCat" type="text" value="أخبار الموقع"/></label>
+            <label>رابط الصورة (اختياري)<input id="nImg" type="url"/></label>
+          </div>
+          <label style="margin-top:10px">ملخص الخبر<input id="nExcerpt" type="text"/></label>
+          <label style="margin-top:10px">نص المقال<textarea id="nBody" rows="4"></textarea></label>
+          <button id="btnAddNews" class="btn btn-primary btn-sm" style="margin-top:10px" type="button">+ نشر الخبر مباشرة</button>
+        </div>
+        <div class="card"><h2>الأخبار المنشورة (<span id="nCount">0</span>)</h2><div id="newsList"></div></div>
+      </section>
+
+      <!-- SECTION: REVIEWS -->
+      <section id="sec-reviews" style="display:none">
+        <div class="card">
+          <h2>تعليقات وتقييمات الزوار (<span id="rCount">0</span>)</h2>
+          <div id="reviewsList"></div>
+        </div>
+      </section>
+
+      <!-- SECTION: SITE SETTINGS -->
+      <section id="sec-settings" style="display:none">
+        <div class="card">
+          <h2>هوية الموقع وإعدادات السحب التلقائي</h2>
+          <div class="grid">
+            <label>اسم الموقع<input id="sSiteName" type="text"/></label>
+            <label>الكلمة المكمّلة<input id="sSiteAccent" type="text"/></label>
+            <label>الاسم الإنجليزي<input id="sBrandEn" type="text"/></label>
+            <label>رابط الشعار<input id="sLogo" type="text"/></label>
+            <label>رابط قناة التليجرام<input id="sTg" type="url"/></label>
+            <label>شريط تنبيه أعلى الموقع (اختياري)<input id="sNotice" type="text" placeholder="مثال: أهلاً بكم في البث المباشر بدون تقطيع"/></label>
+          </div>
+          <label style="flex-direction:row;align-items:center;gap:8px;margin-top:12px;color:var(--text)">
+            <input id="sAutoSync" type="checkbox"/> تفعيل سحب المباريات والدوريات التلقائي من messisporat.com
           </label>
-          <label>القناة الناقلة<input id="mChannel" type="text" placeholder="beIN Sports 1 HD"/></label>
-          <label>الملعب<input id="mVenue" type="text" placeholder="سانتياغو برنابيو"/></label>
-          <label>الجولة<input id="mRound" type="text" placeholder="الجولة 18"/></label>
-          <label style="flex-direction:row;align-items:center;gap:8px;padding-top:20px;color:var(--text)">
-            <input id="mFeatured" type="checkbox"/> عرض بالسلايدر المميز ★
-          </label>
+          <button id="btnSaveSite" class="btn btn-primary btn-sm" style="margin-top:12px" type="button">حفظ إعدادات الموقع</button>
         </div>
-        <div class="srv-box" style="margin-top:12px">
-          <div class="row-inline" style="justify-content:space-between;margin-bottom:8px">
-            <strong style="font-size:13px">سيرفرات البث لهذه المباراة (تقدر تضيف أكثر من سيرفر):</strong>
-            <button id="btnMoreSrvNew" class="btn btn-sm" type="button">+ إضافة سيرفر آخر</button>
+      </section>
+
+      <!-- SECTION: SECURITY -->
+      <section id="sec-security" style="display:none">
+        <div class="card">
+          <h2>تغيير كلمة سر لوحة الإدارة</h2>
+          <div class="grid">
+            <label>كلمة السر الجديدة (4 أحرف أو أكثر)<input id="newAdminPass" type="password" placeholder="أدخل كلمة سر جديدة"/></label>
           </div>
-          <div id="newMatchSrvs"></div>
+          <button id="btnChangePass" class="btn btn-primary btn-sm" style="margin-top:10px" type="button">حفظ كلمة السر الجديدة</button>
         </div>
-        <button id="btnAddMatch" class="btn btn-primary" style="margin-top:12px;width:100%" type="button">+ إضافة المباراة وحفظها مباشرة</button>
-      </div>
-    </section>
-
-    <!-- TAB 3: LEAGUES -->
-    <section id="tab-leagues" style="display:none">
-      <div class="card">
-        <h2>إضافة بطولة جديدة</h2>
-        <div class="grid">
-          <label>المعرّف الإنجليزي (بدون مسافات)<input id="lId" type="text" placeholder="saudi"/></label>
-          <label>الاسم بالعربية<input id="lName" type="text" placeholder="دوري روشن السعودي"/></label>
-          <label>الدولة<input id="lCountry" type="text" placeholder="السعودية"/></label>
-          <label>رابط الشعار (اختياري)<input id="lLogo" type="url" placeholder="https://..."/></label>
-          <label>اللون<select id="lTone"><option value="teal">تركوازي</option><option value="purple">بنفسجي</option><option value="red">أحمر</option><option value="gold">ذهبي</option><option value="blue">أزرق</option><option value="green">أخضر</option></select></label>
-        </div>
-        <button id="btnAddLeague" class="btn btn-primary btn-sm" style="margin-top:10px" type="button">+ إضافة البطولة</button>
-      </div>
-      <div class="card"><h2>البطولات الحالية (<span id="lCount">0</span>)</h2><div id="leaguesList"></div></div>
-    </section>
-
-    <!-- TAB 4: NEWS -->
-    <section id="tab-news" style="display:none">
-      <div class="card">
-        <h2>نشر خبر جديد</h2>
-        <div class="grid">
-          <label>عنوان الخبر<input id="nTitle" type="text"/></label>
-          <label>التصنيف<input id="nCat" type="text" value="أخبار الموقع"/></label>
-          <label>رابط الصورة (اختياري)<input id="nImg" type="url"/></label>
-        </div>
-        <label style="margin-top:10px">ملخص الخبر<input id="nExcerpt" type="text"/></label>
-        <label style="margin-top:10px">نص المقال<textarea id="nBody" rows="4"></textarea></label>
-        <button id="btnAddNews" class="btn btn-primary btn-sm" style="margin-top:10px" type="button">+ نشر الخبر مباشرة</button>
-      </div>
-      <div class="card"><h2>الأخبار المنشورة (<span id="nCount">0</span>)</h2><div id="newsList"></div></div>
-    </section>
-
-    <!-- TAB 5: REVIEWS -->
-    <section id="tab-reviews" style="display:none">
-      <div class="card">
-        <h2>تعليقات وتقييمات الزوار (<span id="rCount">0</span>)</h2>
-        <div id="reviewsList"></div>
-      </div>
-    </section>
-
-    <!-- TAB 6: SITE SETTINGS & SECURITY -->
-    <section id="tab-settings" style="display:none">
-      <div class="card">
-        <h2>هوية الموقع وإعدادات السحب التلقائي</h2>
-        <div class="grid">
-          <label>اسم الموقع<input id="sSiteName" type="text"/></label>
-          <label>الكلمة المكمّلة<input id="sSiteAccent" type="text"/></label>
-          <label>الاسم الإنجليزي<input id="sBrandEn" type="text"/></label>
-          <label>رابط الشعار<input id="sLogo" type="text"/></label>
-          <label>رابط قناة التليجرام<input id="sTg" type="url"/></label>
-          <label>رسالة/تنبيه أعلى الصفحة (اختياري)<input id="sNotice" type="text" placeholder="مثال: أهلاً بكم في البث المباشر بدون تقطيع"/></label>
-        </div>
-        <label style="flex-direction:row;align-items:center;gap:8px;margin-top:12px;color:var(--text)">
-          <input id="sAutoSync" type="checkbox"/> تفعيل سحب المباريات التلقائي من messisporat.com
-        </label>
-        <button id="btnSaveSite" class="btn btn-primary btn-sm" style="margin-top:12px" type="button">حفظ إعدادات الموقع</button>
-      </div>
-
-      <div class="card">
-        <h2>تغيير كلمة سر لوحة الإدارة</h2>
-        <div class="grid">
-          <label>كلمة السر الجديدة (4 أحرف أو أكثر)<input id="newAdminPass" type="password" placeholder="أدخل كلمة سر جديدة"/></label>
-        </div>
-        <button id="btnChangePass" class="btn btn-primary btn-sm" style="margin-top:10px" type="button">حفظ كلمة السر الجديدة</button>
-      </div>
-    </section>
+      </section>
+    </div>
   </div>
 </div>
 
@@ -337,10 +476,24 @@ tr.selected{background:#00a8af14}
 
   let DB = { site: {}, leagues: [], matches: [], news: [], reviews: [], deletedCount: 0, feedFetchedAt: 0 };
   let activeMatchId = null;
+  let activeLeagueId = null;
   let activeFilter = 'all';
+  let activeSection = 'overview';
   let selectedIds = new Set();
   let bulkDeleteConfirmTimer = null;
   let bulkDeleteArmed = false;
+
+  const SEC_TITLES = {
+    overview: '📊 نظرة عامة',
+    matches: '⚽ المباريات والسيرفرات',
+    hidden: '🙈 المباريات المخفية',
+    addmatch: '➕ إضافة مباراة جديدة',
+    leagues: '🏆 الدوريات والترتيب',
+    news: '📰 الأخبار والمقالات',
+    reviews: '💬 تعليقات الزوار',
+    settings: '⚙️ إعدادات الموقع والتليجرام',
+    security: '🔒 الحماية وكلمة السر',
+  };
 
   const $ = id => document.getElementById(id);
   function showMsg(txt, ok) {
@@ -370,16 +523,57 @@ tr.selected{background:#00a8af14}
   }
 
   function showLogin(errMsg) {
-    $('loginPanel').style.display = 'block';
+    $('loginPanel').style.display = 'flex';
     $('adminApp').style.display = 'none';
-    $('topActions').style.display = 'none';
-    if (errMsg) showMsg(errMsg, false);
+    const le = $('loginErr');
+    if (errMsg) { le.className = 'msg err'; le.textContent = errMsg; }
+    else { le.className = 'msg'; le.textContent = ''; }
   }
   function showApp() {
     $('loginPanel').style.display = 'none';
-    $('adminApp').style.display = 'block';
-    $('topActions').style.display = 'flex';
+    $('adminApp').style.display = 'flex';
   }
+
+  // Mobile sidebar drawer
+  function closeDrawer() {
+    $('sidebar').classList.remove('open');
+    $('sideBackdrop').classList.remove('show');
+  }
+  $('btnMenuToggle').onclick = () => {
+    $('sidebar').classList.toggle('open');
+    $('sideBackdrop').classList.toggle('show');
+  };
+  $('sideBackdrop').onclick = closeDrawer;
+
+  function goSection(sec, filterOverride) {
+    activeSection = sec;
+    if (sec === 'hidden') {
+      activeFilter = 'hidden';
+    } else if (filterOverride) {
+      activeFilter = filterOverride;
+    } else if (sec === 'matches' && activeFilter === 'hidden') {
+      activeFilter = 'all';
+    }
+    document.querySelectorAll('#sideNav .nav-item').forEach(b => b.classList.toggle('active', b.dataset.sec === sec));
+    $('pageTitle').textContent = SEC_TITLES[sec] || 'لوحة الإدارة';
+
+    const domSec = (sec === 'hidden') ? 'matches' : sec;
+    ['overview', 'matches', 'addmatch', 'leagues', 'news', 'reviews', 'settings', 'security'].forEach(s => {
+      $('sec-' + s).style.display = (s === domSec) ? 'block' : 'none';
+    });
+    if (domSec === 'matches') {
+      document.querySelectorAll('#mFilters .chip').forEach(c => c.classList.toggle('active', c.dataset.f === activeFilter));
+      renderMatchesTable();
+    }
+    closeDrawer();
+  }
+  window.__goSec = goSection;
+
+  $('sideNav').addEventListener('click', e => {
+    const b = e.target.closest('button[data-sec]');
+    if (!b) return;
+    goSection(b.dataset.sec);
+  });
 
   function baghdadYmd(date) {
     return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Baghdad', year: 'numeric', month: '2-digit', day: '2-digit' }).format(date);
@@ -424,15 +618,6 @@ tr.selected{background:#00a8af14}
     addSrvInputRow('modalNewSrvs', 'سيرفر ' + (existing + $('modalNewSrvs').children.length + 1));
   };
 
-  $('navTabs').addEventListener('click', e => {
-    const b = e.target.closest('button[data-tab]');
-    if (!b) return;
-    document.querySelectorAll('#navTabs button').forEach(x => x.classList.toggle('active', x === b));
-    ['matches', 'addmatch', 'leagues', 'news', 'reviews', 'settings'].forEach(t => {
-      $('tab-' + t).style.display = t === b.dataset.tab ? 'block' : 'none';
-    });
-  });
-
   $('mFilters').addEventListener('click', e => {
     const c = e.target.closest('button[data-f]');
     if (!c) return;
@@ -448,13 +633,14 @@ tr.selected{background:#00a8af14}
     list = list.filter(m => {
       const mYmd = baghdadYmd(new Date(m.kickoff));
       const srvCnt = (m.players || []).length;
+      if (activeFilter === 'visible' && m.hidden) return false;
+      if (activeFilter === 'hidden' && !m.hidden) return false;
       if (activeFilter === 'live' && m.status !== 'live' && m.status !== 'halftime') return false;
       if (activeFilter === 'today' && mYmd !== tYmd) return false;
       if (activeFilter === 'yesterday' && mYmd !== yYmd) return false;
       if (activeFilter === 'has_srv' && srvCnt === 0) return false;
       if (activeFilter === 'no_srv' && srvCnt > 0) return false;
       if (activeFilter === 'featured' && !m.featured) return false;
-      if (activeFilter === 'scheduled' && m.status !== 'scheduled') return false;
       if (activeFilter === 'finished' && m.status !== 'finished') return false;
       if (q) {
         const hay = (m.homeTeam.name + ' ' + m.awayTeam.name + ' ' + (m.league && m.league.name || '')).toLowerCase();
@@ -465,19 +651,18 @@ tr.selected{background:#00a8af14}
     return list;
   }
 
-  function syncBulkUI() {
-    const visible = getFilteredMatches();
-    const allChecked = visible.length > 0 && visible.every(m => selectedIds.has(m.id));
-    $('chkSelectAll').checked = allChecked;
-    $('selCount').textContent = String(selectedIds.size);
-    $('bulkActionBar').classList.toggle('show', selectedIds.size > 0);
-    if (selectedIds.size === 0) disarmBulkDelete();
-  }
-
   function disarmBulkDelete() {
     bulkDeleteArmed = false;
     clearTimeout(bulkDeleteConfirmTimer);
     $('btnBulkDelete').textContent = '🗑️ حذف المحدد';
+  }
+
+  function syncBulkUI() {
+    const visible = getFilteredMatches();
+    $('chkSelectAll').checked = visible.length > 0 && visible.every(m => selectedIds.has(m.id));
+    $('selCount').textContent = String(selectedIds.size);
+    $('bulkActionBar').classList.toggle('show', selectedIds.size > 0);
+    if (selectedIds.size === 0) disarmBulkDelete();
   }
 
   function renderMatchesTable() {
@@ -488,9 +673,18 @@ tr.selected{background:#00a8af14}
     const lgMap = {};
     (DB.leagues || []).forEach(l => lgMap[l.id] = l.name);
 
+    if (!matches.length) {
+      const tr = document.createElement('tr');
+      tr.innerHTML = '<td colspan="8" style="text-align:center;color:var(--muted);padding:24px">لا توجد مباريات مطابقة لهذا الفلتر.</td>';
+      tbody.appendChild(tr);
+      syncBulkUI();
+      return;
+    }
+
     matches.forEach(m => {
       const tr = document.createElement('tr');
       if (selectedIds.has(m.id)) tr.classList.add('selected');
+      if (m.hidden) tr.classList.add('is-hidden');
 
       const tdChk = document.createElement('td');
       const chk = document.createElement('input'); chk.type = 'checkbox'; chk.checked = selectedIds.has(m.id);
@@ -507,10 +701,8 @@ tr.selected{background:#00a8af14}
       starBtn.title = 'عرض/إزالة بالسلايدر المميز';
       starBtn.textContent = m.featured ? '⭐' : '☆';
       starBtn.onclick = async () => {
-        try {
-          await api('POST', '/admin/match/save', { mode: 'patch', matchId: m.id, featured: !m.featured });
-          await refreshState(false);
-        } catch (e) { showMsg(e.message, false); }
+        try { await api('POST', '/admin/match/save', { mode: 'patch', matchId: m.id, featured: !m.featured }); await refreshState(false); }
+        catch (e) { showMsg(e.message, false); }
       };
       topLine.appendChild(starBtn);
       if (m.homeTeam.logo) { const i1 = document.createElement('img'); i1.className = 'team-ico'; i1.src = m.homeTeam.logo; i1.alt = ''; topLine.appendChild(i1); }
@@ -523,13 +715,13 @@ tr.selected{background:#00a8af14}
       bdg.className = 'badge' + (m.source === 'messisporat' ? ' ms' : '');
       bdg.textContent = m.source === 'messisporat' ? 'messisporat' : 'يدوي';
       metaLine.appendChild(bdg);
+      if (m.hidden) {
+        const bh = document.createElement('span'); bh.className = 'badge hid'; bh.style.marginRight = '5px'; bh.textContent = 'مخفية 🙈';
+        metaLine.appendChild(bh);
+      }
       if (m.status === 'live' || m.status === 'halftime') {
         const bl = document.createElement('span'); bl.className = 'badge live'; bl.style.marginRight = '5px'; bl.textContent = 'مباشر';
         metaLine.appendChild(bl);
-      }
-      if (m.channel) {
-        const sp = document.createElement('span'); sp.style.fontSize = '11.5px'; sp.style.color = 'var(--muted)'; sp.style.marginRight = '6px'; sp.textContent = m.channel;
-        metaLine.appendChild(sp);
       }
       tdName.append(topLine, metaLine);
 
@@ -548,6 +740,19 @@ tr.selected{background:#00a8af14}
       bSrv.onclick = () => openServers(m, false);
       tdSrv.appendChild(bSrv);
 
+      const tdHide = document.createElement('td');
+      const bHide = document.createElement('button'); bHide.type = 'button';
+      bHide.className = m.hidden ? 'btn btn-primary btn-sm' : 'btn btn-warn btn-sm';
+      bHide.textContent = m.hidden ? '👁️ إظهار' : '🙈 إخفاء';
+      bHide.onclick = async () => {
+        try {
+          await api('POST', '/admin/match/save', { mode: 'patch', matchId: m.id, hidden: !m.hidden });
+          await refreshState(false);
+          showMsg(m.hidden ? 'تم إظهار المباراة للزوار.' : 'تم إخفاء المباراة عن الزوار.', true);
+        } catch (e) { showMsg(e.message, false); }
+      };
+      tdHide.appendChild(bHide);
+
       const tdCtrl = document.createElement('td');
       const box = document.createElement('div'); box.className = 'row-inline';
       const sSel = document.createElement('select');
@@ -560,9 +765,7 @@ tr.selected{background:#00a8af14}
       const sv = document.createElement('button'); sv.type = 'button'; sv.className = 'btn btn-sm'; sv.textContent = 'حفظ';
       sv.onclick = async () => {
         try {
-          await api('POST', '/admin/match/save', {
-            mode: 'patch', matchId: m.id, status: sSel.value, homeScore: hs.value, awayScore: as.value, minute: mn.value,
-          });
+          await api('POST', '/admin/match/save', { mode: 'patch', matchId: m.id, status: sSel.value, homeScore: hs.value, awayScore: as.value, minute: mn.value });
           await refreshState(false);
           showMsg('تم حفظ حالة ونتيجة المباراة مباشرة!', true);
         } catch (e) { showMsg(e.message, false); }
@@ -574,37 +777,124 @@ tr.selected{background:#00a8af14}
       const bDel = document.createElement('button'); bDel.type = 'button'; bDel.className = 'btn btn-danger btn-sm'; bDel.textContent = 'حذف';
       let armed = false, timer = null;
       bDel.onclick = async () => {
-        if (!armed) {
-          armed = true; bDel.textContent = 'تأكيد؟';
-          timer = setTimeout(() => { armed = false; bDel.textContent = 'حذف'; }, 3500);
-          return;
-        }
+        if (!armed) { armed = true; bDel.textContent = 'تأكيد؟'; timer = setTimeout(() => { armed = false; bDel.textContent = 'حذف'; }, 3500); return; }
         clearTimeout(timer);
         try {
           selectedIds.delete(m.id);
           await api('POST', '/admin/match/delete', { matchId: m.id });
           await refreshState(false);
-          showMsg('تم حذف المباراة مباشرة.', true);
+          showMsg('تم حذف المباراة.', true);
         } catch (e) { showMsg(e.message, false); }
       };
       tdDel.appendChild(bDel);
 
-      tr.append(tdChk, tdName, tdLg, tdTime, tdSrv, tdCtrl, tdDel);
+      tr.append(tdChk, tdName, tdLg, tdTime, tdSrv, tdHide, tdCtrl, tdDel);
       tbody.appendChild(tr);
     });
     syncBulkUI();
   }
 
+  function renderStandingsEditor(lg) {
+    activeLeagueId = lg.id;
+    $('stLeagueTitle').textContent = lg.name;
+    $('standingsCard').style.display = 'block';
+    const wrap = $('standingsRows'); wrap.innerHTML = '';
+    const rows = Array.isArray(lg.standings) ? lg.standings : [];
+    rows.forEach((r, idx) => addStandingRowEl(r, idx + 1));
+    if (!rows.length) addStandingRowEl(null, 1);
+    $('standingsCard').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function addStandingRowEl(r, rankDefault) {
+    const wrap = $('standingsRows');
+    const row = document.createElement('div');
+    row.className = 'srv-box grid';
+    row.style.gridTemplateColumns = 'repeat(auto-fit,minmax(85px,1fr))';
+    const rk = (r && r.rank) || rankDefault || (wrap.children.length + 1);
+    const nm = (r && r.team && r.team.name) || '';
+    const pl = (r && r.played) ?? 0;
+    const wn = (r && r.won) ?? 0;
+    const dr = (r && r.drawn) ?? 0;
+    const ls = (r && r.lost) ?? 0;
+    const gf = (r && r.goalsFor) ?? 0;
+    const ga = (r && r.goalsAgainst) ?? 0;
+    const pts = (r && r.points) ?? 0;
+    row.innerHTML =
+      '<label>المركز<input class="st-rk" type="number" value="' + rk + '"/></label>' +
+      '<label>اسم الفريق<input class="st-nm" type="text" value="' + nm.replace(/"/g, '&quot;') + '" placeholder="الفريق"/></label>' +
+      '<label>لعب<input class="st-pl" type="number" value="' + pl + '"/></label>' +
+      '<label>فوز<input class="st-wn" type="number" value="' + wn + '"/></label>' +
+      '<label>تعادل<input class="st-dr" type="number" value="' + dr + '"/></label>' +
+      '<label>خسارة<input class="st-ls" type="number" value="' + ls + '"/></label>' +
+      '<label>له<input class="st-gf" type="number" value="' + gf + '"/></label>' +
+      '<label>عليه<input class="st-ga" type="number" value="' + ga + '"/></label>' +
+      '<label>نقاط<input class="st-pt" type="number" value="' + pts + '"/></label>' +
+      '<div style="display:flex;align-items:flex-end"><button type="button" class="btn btn-danger btn-sm st-rm">حذف</button></div>';
+    row.querySelector('.st-rm').onclick = () => row.remove();
+    wrap.appendChild(row);
+  }
+  $('btnAddStandingRow').onclick = () => addStandingRowEl(null, $('standingsRows').children.length + 1);
+  $('btnSaveStandings').onclick = async () => {
+    if (!activeLeagueId) return;
+    const standings = [];
+    document.querySelectorAll('#standingsRows > div').forEach((row, i) => {
+      const name = row.querySelector('.st-nm').value.trim();
+      if (!name) return;
+      standings.push({
+        rank: Number(row.querySelector('.st-rk').value) || (i + 1),
+        team: { id: 'st_' + activeLeagueId + '_' + i, name, shortName: name.slice(0, 3), logo: null },
+        played: Number(row.querySelector('.st-pl').value) || 0,
+        won: Number(row.querySelector('.st-wn').value) || 0,
+        drawn: Number(row.querySelector('.st-dr').value) || 0,
+        lost: Number(row.querySelector('.st-ls').value) || 0,
+        goalsFor: Number(row.querySelector('.st-gf').value) || 0,
+        goalsAgainst: Number(row.querySelector('.st-ga').value) || 0,
+        points: Number(row.querySelector('.st-pt').value) || 0,
+      });
+    });
+    standings.sort((a, b) => a.rank - b.rank);
+    try {
+      await api('POST', '/admin/league/save', { mode: 'patch', league: { id: activeLeagueId, standings } });
+      await refreshState(false);
+      showMsg('تم حفظ جدول الترتيب بنجاح!', true);
+    } catch (e) { showMsg(e.message, false); }
+  };
+
   function renderAll() {
     const allM = DB.matches || [];
-    const liveCnt = allM.filter(m => m.status === 'live' || m.status === 'halftime').length;
+    const liveCnt = allM.filter(m => !m.hidden && (m.status === 'live' || m.status === 'halftime')).length;
     const withSrv = allM.filter(m => (m.players || []).length > 0).length;
+    const hidCnt = allM.filter(m => m.hidden).length;
+
     $('kTotal').textContent = String(allM.length);
     $('kLive').textContent = String(liveCnt);
     $('kWithSrv').textContent = String(withSrv);
     $('kNoSrv').textContent = String(allM.length - withSrv);
-    $('kLgNews').textContent = (DB.leagues || []).length + ' / ' + (DB.news || []).length;
-    $('kSyncTime').textContent = DB.feedFetchedAt ? fmtBaghdad(new Date(DB.feedFetchedAt).toISOString()).split(',')[1] || fmtBaghdad(new Date(DB.feedFetchedAt).toISOString()) : '—';
+    $('kHidden').textContent = String(hidCnt);
+    $('kLeagues').textContent = String((DB.leagues || []).length);
+    $('kNewsRev').textContent = (DB.news || []).length + ' / ' + (DB.reviews || []).length;
+    $('kSyncTime').textContent = DB.feedFetchedAt ? fmtBaghdad(new Date(DB.feedFetchedAt).toISOString()) : '—';
+
+    $('navMatchesCnt').textContent = String(allM.length - hidCnt);
+    $('navHiddenCnt').textContent = String(hidCnt);
+    $('navLeaguesCnt').textContent = String((DB.leagues || []).length);
+    $('navNewsCnt').textContent = String((DB.news || []).length);
+    $('navReviewsCnt').textContent = String((DB.reviews || []).length);
+
+    // Overview quick list (upcoming/live without servers)
+    const ovBox = $('overviewNeedsSrv'); ovBox.innerHTML = '';
+    const needList = allM.filter(m => !m.hidden && m.status !== 'finished' && (m.players || []).length === 0).slice(0, 6);
+    if (!needList.length) {
+      ovBox.innerHTML = '<div style="color:var(--ok);font-size:13.5px">ممتاز! جميع المباريات النشطة الحالية مضاف لها سيرفرات (أو لا توجد مباريات قادمة بدون سيرفرات).</div>';
+    } else {
+      needList.forEach(m => {
+        const d = document.createElement('div'); d.className = 'srv-box row-inline'; d.style.justifyContent = 'space-between';
+        const sp = document.createElement('span'); sp.textContent = m.homeTeam.name + ' × ' + m.awayTeam.name + ' — ' + fmtBaghdad(m.kickoff);
+        const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'btn btn-primary btn-sm'; bt.textContent = '+ إضافة سيرفرات';
+        bt.onclick = () => { goSection('matches'); openServers(m, false); };
+        d.append(sp, bt); ovBox.appendChild(d);
+      });
+    }
 
     const delCnt = Number(DB.deletedCount || 0);
     $('delCnt').textContent = String(delCnt);
@@ -617,16 +907,69 @@ tr.selected{background:#00a8af14}
 
     renderMatchesTable();
 
+    // Leagues table
     $('lCount').textContent = String((DB.leagues || []).length);
-    const ll = $('leaguesList'); ll.innerHTML = '';
-    (DB.leagues || []).forEach(l => {
-      const d = document.createElement('div'); d.className = 'srv-box row-inline'; d.style.justifyContent = 'space-between';
-      const sp = document.createElement('span'); sp.textContent = l.name + ' (' + l.id + ')';
-      const rm = document.createElement('button'); rm.type = 'button'; rm.className = 'btn btn-danger btn-sm'; rm.textContent = 'حذف';
-      rm.onclick = async () => {
-        try { await api('POST', '/admin/league/delete', { id: l.id }); await refreshState(false); showMsg('تم حذف البطولة.', true); } catch (e) { showMsg(e.message, false); }
+    const lb = $('leaguesBody'); lb.innerHTML = '';
+    (DB.leagues || []).forEach((l, idx) => {
+      const tr = document.createElement('tr');
+      if (l.hidden) tr.classList.add('is-hidden');
+
+      const tdOrd = document.createElement('td');
+      const ordBox = document.createElement('div'); ordBox.className = 'row-inline';
+      const ordIn = document.createElement('input'); ordIn.type = 'number'; ordIn.value = String(l.sortOrder ?? idx);
+      const ordSv = document.createElement('button'); ordSv.type = 'button'; ordSv.className = 'btn btn-sm'; ordSv.textContent = 'حفظ';
+      ordSv.onclick = async () => {
+        try {
+          await api('POST', '/admin/league/save', { mode: 'patch', league: { id: l.id, sortOrder: Number(ordIn.value) } });
+          await refreshState(false);
+          showMsg('تم تحديث ترتيب الدوري.', true);
+        } catch (e) { showMsg(e.message, false); }
       };
-      d.append(sp, rm); ll.appendChild(d);
+      ordBox.append(ordIn, ordSv); tdOrd.appendChild(ordBox);
+
+      const tdNm = document.createElement('td');
+      const tp = document.createElement('div'); tp.className = 'team-pair';
+      if (l.logo) { const im = document.createElement('img'); im.className = 'team-ico'; im.src = l.logo; im.alt = ''; tp.appendChild(im); }
+      const st = document.createElement('strong'); st.textContent = l.name; tp.appendChild(st);
+      tdNm.appendChild(tp);
+
+      const tdSrc = document.createElement('td');
+      const bdg = document.createElement('span'); bdg.className = 'badge' + (l.source === 'messisporat' ? ' ms' : '');
+      bdg.textContent = l.source === 'messisporat' ? 'messisporat' : 'يدوي';
+      tdSrc.appendChild(bdg);
+
+      const tdSt = document.createElement('td');
+      const bSt = document.createElement('button'); bSt.type = 'button'; bSt.className = 'btn btn-sm';
+      bSt.textContent = '📊 الترتيب (' + ((l.standings || []).length) + ')';
+      bSt.onclick = () => renderStandingsEditor(l);
+      tdSt.appendChild(bSt);
+
+      const tdHid = document.createElement('td');
+      const bHid = document.createElement('button'); bHid.type = 'button';
+      bHid.className = l.hidden ? 'btn btn-primary btn-sm' : 'btn btn-warn btn-sm';
+      bHid.textContent = l.hidden ? '👁️ إظهار' : '🙈 إخفاء';
+      bHid.onclick = async () => {
+        try {
+          await api('POST', '/admin/league/save', { mode: 'patch', league: { id: l.id, hidden: !l.hidden } });
+          await refreshState(false);
+          showMsg(l.hidden ? 'تم إظهار الدوري.' : 'تم إخفاء الدوري.', true);
+        } catch (e) { showMsg(e.message, false); }
+      };
+      tdHid.appendChild(bHid);
+
+      const tdDel = document.createElement('td');
+      if (l.source !== 'messisporat') {
+        const rm = document.createElement('button'); rm.type = 'button'; rm.className = 'btn btn-danger btn-sm'; rm.textContent = 'حذف';
+        rm.onclick = async () => {
+          try { await api('POST', '/admin/league/delete', { id: l.id }); await refreshState(false); showMsg('تم حذف البطولة.', true); } catch (e) { showMsg(e.message, false); }
+        };
+        tdDel.appendChild(rm);
+      } else {
+        tdDel.innerHTML = '<span style="color:var(--muted);font-size:11.5px">تلقائي</span>';
+      }
+
+      tr.append(tdOrd, tdNm, tdSrc, tdSt, tdHid, tdDel);
+      lb.appendChild(tr);
     });
 
     $('nCount').textContent = String((DB.news || []).length);
@@ -737,24 +1080,17 @@ tr.selected{background:#00a8af14}
     else visible.forEach(m => selectedIds.delete(m.id));
     renderMatchesTable();
   };
-  $('btnSelFinished').onclick = () => {
-    getFilteredMatches().filter(m => m.status === 'finished').forEach(m => selectedIds.add(m.id));
-    renderMatchesTable();
-  };
-  $('btnSelNoSrv').onclick = () => {
-    getFilteredMatches().filter(m => (m.players || []).length === 0).forEach(m => selectedIds.add(m.id));
-    renderMatchesTable();
-  };
-  $('btnSelClear').onclick = () => {
-    selectedIds.clear();
-    renderMatchesTable();
-  };
+  $('btnSelFinished').onclick = () => { getFilteredMatches().filter(m => m.status === 'finished').forEach(m => selectedIds.add(m.id)); renderMatchesTable(); };
+  $('btnSelNoSrv').onclick = () => { getFilteredMatches().filter(m => (m.players || []).length === 0).forEach(m => selectedIds.add(m.id)); renderMatchesTable(); };
+  $('btnSelHidden').onclick = () => { getFilteredMatches().filter(m => m.hidden).forEach(m => selectedIds.add(m.id)); renderMatchesTable(); };
+  $('btnSelClear').onclick = () => { selectedIds.clear(); renderMatchesTable(); };
+
   $('btnBulkDelete').onclick = async () => {
     const ids = Array.from(selectedIds);
     if (!ids.length) return;
     if (!bulkDeleteArmed) {
       bulkDeleteArmed = true;
-      $('btnBulkDelete').textContent = 'اضغط للتأكيد: حذف ' + ids.length + ' مباراة؟';
+      $('btnBulkDelete').textContent = 'تأكيد حذف ' + ids.length + '؟';
       bulkDeleteConfirmTimer = setTimeout(disarmBulkDelete, 4500);
       return;
     }
@@ -766,6 +1102,7 @@ tr.selected{background:#00a8af14}
       showMsg('تم حذف ' + ids.length + ' مباراة مباشرة!', true);
     } catch (e) { showMsg(e.message, false); }
   };
+
   async function bulkPatch(payload, okText) {
     const ids = Array.from(selectedIds);
     if (!ids.length) return;
@@ -775,6 +1112,8 @@ tr.selected{background:#00a8af14}
       showMsg(okText + ' (' + ids.length + ' مباراة).', true);
     } catch (e) { showMsg(e.message, false); }
   }
+  $('btnBulkHide').onclick = () => bulkPatch({ hidden: true }, 'تم إخفاء المحدد عن الزوار');
+  $('btnBulkShow').onclick = () => bulkPatch({ hidden: false }, 'تم إظهار المحدد للزوار');
   $('btnBulkLive').onclick = () => bulkPatch({ status: 'live' }, 'تم تحويل المحدد إلى مباشر');
   $('btnBulkSched').onclick = () => bulkPatch({ status: 'scheduled' }, 'تم تحويل المحدد إلى لم تبدأ');
   $('btnBulkFin').onclick = () => bulkPatch({ status: 'finished' }, 'تم تحويل المحدد إلى انتهت');
@@ -816,7 +1155,7 @@ tr.selected{background:#00a8af14}
       });
       $('mHome').value = ''; $('mAway').value = ''; $('mHomeLogo').value = ''; $('mAwayLogo').value = '';
       document.querySelectorAll('#newMatchSrvs .s-url').forEach(el => { el.value = ''; });
-      document.querySelector('#navTabs button[data-tab="matches"]').click();
+      goSection('matches');
       await refreshState(false);
       showMsg('تمت إضافة المباراة مع ' + players.length + ' سيرفر مباشرة!', true);
     } catch (e) { showMsg(e.message, false); }
@@ -872,13 +1211,15 @@ tr.selected{background:#00a8af14}
     } catch (e) { showMsg(e.message, false); }
   };
 
-  $('btnSync').onclick = async () => {
+  async function runSync() {
     try {
       const r = await api('POST', '/admin/sync', {});
       await refreshState(false);
-      showMsg('تم تحديث ' + r.syncedCount + ' مباراة من messisporat بنجاح!', true);
+      showMsg('تم تحديث ' + r.syncedCount + ' مباراة والدوريات من messisporat بنجاح!', true);
     } catch (e) { showMsg(e.message, false); }
-  };
+  }
+  $('btnSyncTop').onclick = runSync;
+  $('btnSyncSide').onclick = runSync;
 
   $('btnChangePass').onclick = async () => {
     const np = $('newAdminPass').value.trim();
@@ -896,7 +1237,7 @@ tr.selected{background:#00a8af14}
 
   async function doLogin(pw) {
     PASS = pw.trim();
-    if (!PASS) { showMsg('أدخل كلمة السر.', false); return; }
+    if (!PASS) { showLogin('أدخل كلمة السر.'); return; }
     try {
       await api('POST', '/admin/login', {});
       try { localStorage.setItem(PASS_KEY, PASS); } catch (e) {}
